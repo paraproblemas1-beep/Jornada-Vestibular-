@@ -3,443 +3,1367 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jornada Vestibular</title>
+<title>Jornada Vestibular 2.0</title>
 <style>
-:root{--cream:#e6e0d5;--paper:#f0ebe2;--ink:#3d3a33;--muted:#716b60;--green:#596b50;--green2:#78896d;--sage:#dce2d5;--brown:#795d45;--sand:#dfd2bf;--line:#d8d0c3;--shadow:0 10px 28px rgba(57,48,36,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
+:root{--cream:#e6e0d5;--paper:#f0ebe2;--ink:#3d3a33;--muted:#716b60;--green:#596b50;--green2:#78896d;--sage:#dce2d5;--brown:#795d45;--sand:#dfd2bf;--line:#d8d0c3;--card:#f0ebe2;--sidebar:#ddd5c8;--shadow:0 10px 28px rgba(57,48,36,.07)}
+[data-theme="dark"]{--cream:#1e1c18;--paper:#282520;--ink:#ebe5da;--muted:#a79f90;--green:#8aa67d;--green2:#6f8c62;--sage:#343d2f;--brown:#c49a76;--sand:#3a342b;--line:#3d3931;--card:#282520;--sidebar:#24211c;--shadow:0 10px 28px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer}
 .app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-.sidebar{background:#ddd5c8;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px}
-.brand{padding:4px 10px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.brand h1{font:600 21px Georgia,serif;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:12px;letter-spacing:.04em}
-.nav-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a8e7d;padding:0 12px;margin-bottom:8px}
-nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#716657;padding:11px 12px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:550}.nav-btn:hover,.nav-btn.active{background:var(--paper);color:var(--green);box-shadow:0 3px 12px #78634a10}.nav-btn span:first-child{width:20px;text-align:center;font-size:17px}
-.sidebar-note{margin-top:auto;background:#e2e8da;border-radius:16px;padding:15px;color:#59664f;font-size:12px}.sidebar-note strong{display:block;font:600 16px Georgia,serif;margin-bottom:5px}
-main{padding:34px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--brown);font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}.topbar h2{font:500 clamp(25px,3vw,34px) Georgia,serif;margin:5px 0 0}.date-chip{background:var(--paper);border:1px solid var(--line);padding:9px 14px;border-radius:30px;color:var(--muted);font-size:12px}
-.page{display:none}.page.active{display:block}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font:600 29px Georgia,serif;margin:8px 0 3px}.stat-foot{font-size:11px;color:var(--green)}
-.two{grid-template-columns:1.25fr .85fr}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-head h3{font:600 20px Georgia,serif;margin:0}.subtle{color:var(--muted);font-size:12px}.btn{border:0;background:var(--green);color:white;padding:10px 15px;border-radius:10px;font-weight:600;font-size:13px}.btn:hover{background:#536448}.btn.secondary{background:var(--sage);color:#536448}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--green);width:17px;height:17px}.task-main{flex:1}.task-main strong{display:block;font-size:13px}.task-main small{color:var(--muted)}.tag{background:var(--sage);color:#596b4e;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700}.progress{height:8px;background:#eee8dc;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green2);border-radius:20px;width:0;transition:width .25s}.quote{font:italic 19px/1.45 Georgia,serif;color:#675947;margin:10px 0 15px}.quote-by{font-size:11px;color:var(--muted)}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:1px solid var(--line);border-radius:12px;padding:10px 5px;text-align:center;background:#eae4d9}.day b{display:block;font-size:11px;color:var(--muted)}.day span{font:600 18px Georgia,serif;display:block;margin:7px 0}.day small{font-size:9px;color:var(--green)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.field{background:#eee8de;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);width:100%;outline-color:var(--green2)}.toolbar .field{width:auto;min-width:160px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.form-grid label{font-size:12px;color:var(--muted);display:grid;gap:6px}.form-grid .full{grid-column:1/-1}textarea.field{min-height:90px;resize:vertical}
-.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.month-days{display:grid;gap:9px}.date-task{border:1px solid var(--line);border-radius:12px;padding:12px;background:#eee8de}.date-task strong{display:block;font-size:13px}.date-task p{margin:4px 0;color:var(--muted);font-size:12px}.date-task small{color:var(--green);font-weight:600}.month-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.month-subject{border:1px solid var(--line);border-radius:12px;padding:12px}.month-subject b{display:block;font-size:13px}.month-subject p{font-size:12px;color:var(--muted);margin:5px 0 0}.date-task input{accent-color:var(--green);margin-right:8px}.subject{padding:18px}.subject-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{font-size:22px}.level{font-size:10px;border-radius:20px;padding:4px 8px;background:var(--sand);color:#785b40}.level.high{background:#f1dfd4;color:#965a3d}.subject h4{font:600 18px Georgia,serif;margin:12px 0 4px}.subject p{font-size:12px;color:var(--muted);min-height:34px;margin:0 0 13px}.subject small{color:var(--muted)}
-.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.table tr:last-child td{border:0}
-.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}.item-list{display:grid;gap:10px}.list-item{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.list-item strong{display:block;font-size:13px}.list-item p{margin:4px 0 0;color:var(--muted);font-size:12px}.pill{font-size:10px;background:#f1e8da;color:#80684f;padding:4px 8px;border-radius:20px;white-space:nowrap}
-.modal-back{position:fixed;inset:0;background:#30291f77;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.open{display:flex}.modal{background:var(--paper);border-radius:18px;padding:23px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #241b1260}.modal h3{font:600 22px Georgia,serif;margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.footer{text-align:center;color:#a39786;font-size:10px;padding:30px 0 10px}
-.exam-note{background:#f1e8da;border-left:4px solid var(--brown);padding:12px 15px;border-radius:0 12px 12px 0;margin-bottom:16px;font-size:12px}.exam-note strong{display:block;font-size:13px;margin-bottom:3px}
-.rank-list{margin:8px 0;padding-left:22px;font-size:12px;color:var(--muted);line-height:1.7}.rank-list li::marker{color:var(--green);font-weight:700}
-@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;overflow-x:auto}.brand{min-width:145px;padding:0}.brand-mark{display:none}.brand h1{font-size:16px}.brand p,.nav-label,.sidebar-note{display:none}nav{display:flex;gap:4px}.nav-btn{white-space:nowrap;padding:9px}.nav-btn span:first-child{display:none}main{padding:25px 18px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.subject-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.nav-btn{font-size:11px;padding:8px}.topbar{align-items:flex-start;flex-direction:column}.subject-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.week{gap:3px}.day{padding:8px 2px}.day span{font-size:15px}.table{font-size:11px}.table td,.table th{padding:9px 5px}}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{padding:4px 8px}.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px;margin-bottom:10px}
+.brand h1{font:600 20px Georgia,serif;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px;letter-spacing:.05em}
+.nav-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:0 10px;margin-bottom:8px}
+nav{display:grid;gap:4px}
+.nav-btn{border:0;background:transparent;color:var(--muted);padding:10px 11px;border-radius:10px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:550;font-size:13.5px}
+.nav-btn:hover,.nav-btn.active{background:var(--paper);color:var(--green);box-shadow:0 3px 12px rgba(120,99,74,.08)}
+.nav-btn span:first-child{width:18px;text-align:center;font-size:16px}
+.sidebar-note{margin-top:auto;background:var(--sage);border-radius:14px;padding:13px;color:var(--ink);font-size:12px}
+.sidebar-note strong{display:block;font:600 15px Georgia,serif;margin-bottom:4px}
+main{padding:28px clamp(16px,4vw,52px);max-width:1460px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.eyebrow{color:var(--brown);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.topbar h2{font:500 clamp(23px,3vw,32px) Georgia,serif;margin:4px 0 0}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.date-chip{background:var(--paper);border:1px solid var(--line);padding:8px 13px;border-radius:30px;color:var(--muted);font-size:12px}
+.banner{border-radius:16px;padding:16px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:var(--paper)}
+.banner.count{background:linear-gradient(135deg,var(--sage),var(--paper));border-left:5px solid var(--green)}
+.banner.exam{background:#f3e6d8;border-left:5px solid var(--brown)}
+[data-theme="dark"] .banner.exam{background:#3b2f23}
+.banner h3{margin:0;font:600 21px Georgia,serif}
+.banner p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.count-num{font:700 34px Georgia,serif;color:var(--green);line-height:1}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:18px}
+.stats3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stat-label{font-size:11.5px;color:var(--muted)}
+.stat-value{font:600 26px Georgia,serif;margin:6px 0 2px}
+.stat-foot{font-size:11px;color:var(--green)}
+.two{grid-template-columns:1.25fr .85fr}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;gap:10px;flex-wrap:wrap}
+.section-head h3{font:600 19px Georgia,serif;margin:0}
+.subtle{color:var(--muted);font-size:12px}
+.btn{border:0;background:var(--green);color:#fff;padding:9px 14px;border-radius:9px;font-weight:600;font-size:12.5px}
+.btn:hover{filter:brightness(.93)}
+.btn.secondary{background:var(--sage);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:11.5px}
+.block-task{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px;background:var(--cream);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.block-task.done{opacity:.65}
+.block-task input{accent-color:var(--green);width:17px;height:17px;margin-top:2px}
+.block-task strong{display:block;font-size:13px}
+.block-task p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.tag{background:var(--sage);color:var(--ink);border-radius:20px;padding:3px 8px;font-size:10px;font-weight:700;white-space:nowrap}
+.tag.high{background:#f1dfd4;color:#965a3d}
+.progress{height:8px;background:var(--sage);border-radius:20px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green2);border-radius:20px;width:0;transition:width .25s}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:90px;margin-top:10px}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar{width:100%;background:var(--green2);border-radius:6px 6px 2px 2px;min-height:4px}
+.bar-col small{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px;align-items:center}
+.field{background:var(--cream);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;outline-color:var(--green2)}
+.toolbar .field{width:auto;min-width:150px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.form-grid label{font-size:12px;color:var(--muted);display:grid;gap:5px}
+.form-grid .full{grid-column:1/-1}
+textarea.field{min-height:84px;resize:vertical}
+.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.subject{padding:16px}
+.subject-top{display:flex;justify-content:space-between;align-items:center}
+.subject-icon{font-size:20px}
+.level{font-size:10px;border-radius:20px;padding:3px 8px;background:var(--sand);color:var(--ink)}
+.level.high{background:#f1dfd4;color:#965a3d}
+[data-theme="dark"] .level.high{background:#4a3327;color:#e6b89c}
+.subject h4{font:600 16.5px Georgia,serif;margin:10px 0 3px}
+.subject p{font-size:12px;color:var(--muted);min-height:32px;margin:0 0 11px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12.5px}
+.item-list{display:grid;gap:9px}
+.list-item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:var(--cream)}
+.list-item strong{display:block;font-size:13px}
+.list-item p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pill{font-size:10px;background:var(--sand);color:var(--ink);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.month-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}
+.month-subject{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--cream)}
+.month-subject b{display:block;font-size:12.5px}
+.month-subject p{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.table{width:100%;border-collapse:collapse;font-size:12.5px}
+.table th{text-align:left;color:var(--muted);font-size:11px;padding:9px;border-bottom:1px solid var(--line)}
+.table td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.pdf-table-wrap{overflow-x:auto}
+.modal-back{position:fixed;inset:0;background:rgba(30,25,18,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-back.open{display:flex}
+.modal{background:var(--paper);border-radius:16px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal h3{font:600 20px Georgia,serif;margin:0 0 14px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.timer-box{max-width:680px;margin:auto;text-align:center;padding:28px 20px}
+#timerDisplay{font:600 clamp(46px,9vw,72px) Georgia,serif;margin:16px 0;color:var(--green);font-variant-numeric:tabular-nums}
+.preset-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rank-list{margin:8px 0;padding-left:20px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.rank-list li::marker{color:var(--green);font-weight:700}
+.footer{text-align:center;color:var(--muted);font-size:10.5px;padding:26px 0 10px}
+@media(max-width:980px){
+  .app{grid-template-columns:1fr}
+  .sidebar{padding:10px 12px;position:sticky;top:0;z-index:10;flex-direction:row;align-items:center;overflow-x:auto;gap:10px}
+  .brand{min-width:130px;padding:0}.brand-mark{display:none}.brand h1{font-size:15px}.brand p,.nav-label,.sidebar-note{display:none}
+  nav{display:flex;gap:4px}.nav-btn{white-space:nowrap;padding:8px 10px;font-size:12px}.nav-btn span:first-child{display:none}
+  main{padding:20px 14px}.stats{grid-template-columns:repeat(2,1fr)}.two,.subject-grid{grid-template-columns:1fr}
+  .month-subjects{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}
+}
+@media print{
+  .sidebar,.topbar,.top-actions,.nav-btn,.btn,.toolbar,.footer,.banner,#page-inicio,#page-materias,#page-erros,#page-redacao,#page-revisoes,#page-cronometro,#page-manual{display:none!important}
+  .page{display:block!important}
+  body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #ccc}
+  .app{display:block}main{padding:0;max-width:100%}
+}
 </style>
 </head>
-<body>
+<body data-theme="light">
 <div class="app">
 <aside class="sidebar">
-  <div class="brand"><div class="brand-mark">✦</div><h1>Jornada Vestibular</h1><p>UM PASSO DE CADA VEZ</p></div>
+  <div class="brand"><div class="brand-mark">✦</div><h1>Jornada Vestibular</h1><p>VERSÃO 2.0 • UM PASSO DE CADA VEZ</p></div>
   <div><div class="nav-label">Seu espaço</div><nav>
     <button class="nav-btn active" data-page="inicio"><span>⌂</span>Visão geral</button>
-    <button class="nav-btn" data-page="cronograma"><span>▦</span>Cronograma</button>
-    <button class="nav-btn" data-page="materias"><span>✧</span>Matérias</button>
+    <button class="nav-btn" data-page="cronograma"><span>▦</span>Cronograma PDF</button>
+    <button class="nav-btn" data-page="materias"><span>✧</span>Matérias (14)</button>
+    <button class="nav-btn" data-page="cronometro"><span>◷</span>Cronômetro</button>
     <button class="nav-btn" data-page="erros"><span>✎</span>Caderno de erros</button>
     <button class="nav-btn" data-page="redacao"><span>▤</span>Redação</button>
     <button class="nav-btn" data-page="revisoes"><span>↻</span>Revisões</button>
-    <button class="nav-btn" data-page="cronometro"><span>◷</span>Cronômetro</button>
-    <button class="nav-btn" data-page="manual"><span>☷</span>Manual</button>
+    <button class="nav-btn" data-page="manual"><span>☷</span>Manual & Backup</button>
   </nav></div>
-  <div class="sidebar-note"><strong>Início: 21 de dezembro</strong>Sua jornada começa nessa data. Constância vale mais do que estudar tudo de uma vez. 🌿</div>
+  <div class="sidebar-note"><strong>Início: 21/12/2026</strong>Dia 1 da sua jornada. Constância vale mais do que estudar tudo de uma vez. 🌿</div>
 </aside>
 <main>
-  <header class="topbar"><div><div class="eyebrow" id="pageEyebrow">SEU CANTINHO DE ESTUDOS</div><h2 id="pageTitle">Bom dia! Vamos avançar? 🌿</h2></div><div class="date-chip" id="today"></div></header>
+  <header class="topbar">
+    <div><div class="eyebrow" id="pageEyebrow">SEU CANTINHO DE ESTUDOS</div><h2 id="pageTitle">Jornada Vestibular</h2></div>
+    <div class="top-actions">
+      <span class="date-chip" id="today"></span>
+      <button class="btn ghost small" onclick="toggleTheme()" id="themeBtn">🌙 Escuro</button>
+    </div>
+  </header>
 
+  <!-- BANNER DINÂMICO: contagem regressiva ou Dia X -->
+  <div class="banner count" id="journeyBanner"></div>
+
+  <!-- ===== VISÃO GERAL ===== -->
   <section class="page active" id="page-inicio">
     <div class="grid stats">
-      <div class="card"><div class="stat-label">Horas estudadas</div><div class="stat-value" id="hoursStat">0h</div><div class="stat-foot">Seu esforço acumulado</div></div>
-      <div class="card"><div class="stat-label">Tarefas concluídas</div><div class="stat-value" id="doneStat">0</div><div class="stat-foot">Pequenas vitórias contam</div></div>
+      <div class="card"><div class="stat-label">Horas estudadas</div><div class="stat-value" id="hoursStat">0h</div><div class="stat-foot">Blocos + cronômetro</div></div>
+      <div class="card"><div class="stat-label">Ofensiva</div><div class="stat-value" id="streakStat">0 🔥</div><div class="stat-foot">Dias seguidos (dom. livre)</div></div>
+      <div class="card"><div class="stat-label">Blocos concluídos</div><div class="stat-value" id="doneStat">0</div><div class="stat-foot">Pequenas vitórias contam</div></div>
       <div class="card"><div class="stat-label">Redações feitas</div><div class="stat-value" id="essayStat">0</div><div class="stat-foot">Sua escrita em construção</div></div>
-      <div class="card"><div class="stat-label">Questões no caderno</div><div class="stat-value" id="errorStat">0</div><div class="stat-foot">Erros que viram aprendizado</div></div>
+      <div class="card"><div class="stat-label">Erros registrados</div><div class="stat-value" id="errorStat">0</div><div class="stat-foot">Erros que viram aprendizado</div></div>
     </div>
+
     <div class="grid two">
-      <div class="card"><div class="section-head"><div><h3>Seu plano de hoje</h3><div class="subtle">Marque cada etapa quando terminar.</div></div><button class="btn secondary" onclick="openTaskModal()">+ Adicionar</button></div><div id="todayTasks"></div><div style="margin-top:14px"><div class="section-head"><span class="subtle">Progresso do dia</span><strong id="taskProgressText">0%</strong></div><div class="progress"><i id="taskProgress"></i></div></div></div>
-      <div class="card"><div class="section-head"><h3>Um passo de cada vez</h3><span>☘</span></div><p class="quote">“Grandes jornadas começam com pequenos passos.”</p><p class="subtle">Você não precisa dominar tudo hoje. Precisa apenas continuar construindo sua base.</p><div style="border-top:1px solid var(--line);padding-top:15px;margin-top:18px"><div class="section-head"><h3>Meta semanal</h3><strong>12h</strong></div><div class="progress"><i id="weeklyProgress" style="width:0%"></i></div><p class="subtle" id="weeklyText" style="margin-bottom:0">Registre suas sessões para acompanhar sua meta.</p></div></div>
+      <div class="card">
+        <div class="section-head">
+          <div><h3 id="todayPlanTitle">Plano de hoje</h3><div class="subtle" id="todayPlanSub">Baseado no cronograma do PDF</div></div>
+          <button class="btn secondary small" onclick="openTaskModal()">+ Tarefa extra</button>
+        </div>
+        <div id="todayTasks"></div>
+        <div style="margin-top:12px">
+          <div class="section-head" style="margin-bottom:6px"><span class="subtle">Progresso de hoje</span><strong id="taskProgressText">0%</strong></div>
+          <div class="progress"><i id="taskProgress"></i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head"><h3>Meta semanal (12h)</h3><strong id="weeklyHoursLabel">0h / 12h</strong></div>
+        <div class="progress"><i id="weeklyProgress"></i></div>
+        <p class="subtle" id="weeklyText" style="margin:8px 0 14px">Semana atual (segunda a domingo).</p>
+        <div class="section-head"><h3>Últimos 7 dias</h3><span class="subtle">horas/dia</span></div>
+        <div class="bars" id="weekBars"></div>
+        <p class="quote" style="font-size:16px;margin-top:14px">“Grandes jornadas começam com pequenos passos.”</p>
+      </div>
     </div>
-    <div class="card" style="margin-top:17px"><div class="section-head"><h3>Seu ritmo da semana</h3><span class="subtle">Uma rotina possível, sem domingo obrigatório</span></div><div class="week" id="week"></div></div>
   </section>
 
+  <!-- ===== CRONOGRAMA PDF ===== -->
   <section class="page" id="page-cronograma">
-    <div class="section-head"><div><h3>Rota de estudos • 2027</h3><div class="subtle">Plano-base de dezembro de 2026 a novembro de 2027.</div></div><button class="btn" onclick="openTaskModal()">+ Nova tarefa</button></div>
-    <div class="toolbar"><select class="field" id="monthFilter" onchange="renderSchedule()"><option value="all">Todos os meses</option></select><select class="field" id="subjectFilter" onchange="renderSchedule()"><option value="all">Todas as matérias</option></select></div>
-    <div class="card"><div id="scheduleList"></div></div>
-    <div class="subtle" style="margin-top:12px">O cronograma é editável: adapte os conteúdos conforme seu desempenho e os editais oficiais.</div>
+    <div class="section-head">
+      <div><h3>Cronograma de estudos • PDF</h3><div class="subtle">Dezembro/2026 a Novembro/2027 • 2h/dia (2 blocos de 1h) • domingos livres</div></div>
+      <button class="btn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+    <div class="toolbar">
+      <select class="field" id="pdfMonth" onchange="renderPdfMonth()"></select>
+      <button class="btn secondary small" onclick="exportMonthJson()">Exportar mês (.json)</button>
+    </div>
+    <div class="card" id="pdfScheduleCard"></div>
   </section>
 
+  <!-- ===== MATÉRIAS ===== -->
   <section class="page" id="page-materias">
-    <div class="section-head"><div><h3>Suas matérias</h3><div class="subtle">Acompanhe o domínio de cada disciplina.</div></div></div>
-    <div class="card" style="margin-bottom:17px"><div class="section-head"><div><h3>Plano por mês</h3><div class="subtle">Escolha um mês para ver o conteúdo de cada matéria e as tarefas com datas.</div></div></div><div class="toolbar" style="margin:0"><select class="field" id="subjectMonth" onchange="renderSubjectMonth()"></select></div></div>
-    <div class="card" style="margin-bottom:17px"><div id="subjectMonthDetail"></div></div>
+    <div class="section-head"><div><h3>Suas 14 matérias (ordem de dificuldade)</h3><div class="subtle">Do mais difícil ao mais fácil, exatamente como você definiu.</div></div></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-head"><div><h3>Plano por mês</h3><div class="subtle">Escolha um mês para ver o conteúdo de cada matéria e o calendário diário.</div></div></div>
+      <select class="field" id="subjectMonth" onchange="renderSubjectMonth()"></select>
+    </div>
+    <div class="card" style="margin-bottom:16px"><div id="subjectMonthDetail"></div></div>
     <div class="section-head"><div><h3>Seu acompanhamento</h3><div class="subtle">Atualize seu domínio conforme avançar.</div></div></div>
     <div class="grid subject-grid" id="subjectGrid"></div>
   </section>
 
-  <section class="page" id="page-erros">
-    <div class="section-head"><div><h3>Caderno de erros</h3><div class="subtle">O que importa é descobrir onde o raciocínio parou.</div></div><button class="btn" onclick="openErrorModal()">+ Registrar erro</button></div>
-    <div class="card"><div id="errorList"></div></div>
-  </section>
-
-  <section class="page" id="page-redacao">
-    <div class="section-head"><div><h3>Laboratório de redação</h3><div class="subtle">Registre seus textos, temas e notas.</div></div><button class="btn" onclick="openEssayModal()">+ Nova redação</button></div>
-    <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-      <div class="card"><div class="stat-label">Textos registrados</div><div class="stat-value" id="essayCount">0</div></div>
-      <div class="card"><div class="stat-label">Médias ENEM · FUVEST</div><div class="stat-value" id="essayAverage" style="font-size:21px">E — · F —</div></div>
-      <div class="card"><div class="stat-label">Meta atual</div><div class="stat-value">4/mês</div><div class="stat-foot">A partir de abril</div></div>
-    </div>
-    <div class="card" style="margin-bottom:16px"><h3 style="font:600 19px Georgia,serif;margin:0 0 10px">Dois modelos de correção</h3><div class="grid two"><div><strong>ENEM • 0 a 1.000 pontos</strong><p class="subtle">Cinco competências: escrita formal, compreensão do tema e repertório, argumentação, coesão e proposta de intervenção. Cada uma vale até 200 pontos.</p></div><div><strong>FUVEST • escala de estudo 0 a 30</strong><p class="subtle">Três critérios: desenvolvimento do tema e organização, coerência e articulação dos argumentos, e domínio da modalidade escrita formal. Cada critério recebe de 0 a 10.</p></div></div><p class="subtle" style="margin-bottom:0">As notas são estimativas para acompanhar seu progresso. A escala FUVEST do site é uma rubrica própria de treino, não reproduz a nota nem os pesos oficiais da banca.</p></div>
-    <div class="card"><div id="essayList"></div></div>
-  </section>
-
+  <!-- ===== CRONÔMETRO ===== -->
   <section class="page" id="page-cronometro">
-    <div class="card" style="max-width:680px;margin:auto;text-align:center;padding:32px 22px">
+    <div class="card timer-box">
       <div class="eyebrow">TEMPO DE FOCO</div>
-      <h3 style="font:600 23px Georgia,serif;margin:8px 0">Uma sessão de cada vez</h3>
-      <div id="timerDisplay" style="font:600 clamp(48px,10vw,76px) Georgia,serif;margin:20px 0;color:var(--green);font-variant-numeric:tabular-nums">00:00:00</div>
-      <p class="subtle">Inicie quando começar a estudar. Pause nos intervalos.</p>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <h3 style="font:600 22px Georgia,serif;margin:6px 0">Uma sessão de cada vez</h3>
+      <div id="timerDisplay">00:00:00</div>
+      <p class="subtle" id="timerStatus">Pronto para começar.</p>
+      <div class="preset-row">
+        <button class="btn secondary small" onclick="setTimerPreset(50)">50 min (PDF)</button>
+        <button class="btn secondary small" onclick="setTimerPreset(25)">25 min (Pomodoro)</button>
+        <button class="btn ghost small" onclick="setTimerPreset(0)">Modo livre</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px">
         <button class="btn" onclick="startTimer()">▶ Iniciar</button>
         <button class="btn secondary" onclick="pauseTimer()">Ⅱ Pausar</button>
         <button class="btn ghost" onclick="resetTimer()">↺ Zerar</button>
       </div>
-      <p class="subtle" id="timerStatus" style="margin-top:18px">Pronto para começar.</p>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <p class="subtle" style="margin-bottom:8px">Ao terminar (ou pausar), lance a sessão na matéria estudada:</p>
+        <div class="form-grid" style="text-align:left">
+          <label>Matéria<select class="field" id="timerSubject"></select></label>
+          <label>Minutos a lançar<input class="field" id="timerMinutes" type="number" min="1" max="600" value="50"></label>
+        </div>
+        <button class="btn" style="margin-top:10px" onclick="logTimerSession()">✓ Salvar sessão nas horas estudadas</button>
+      </div>
     </div>
-    <div class="card" style="max-width:680px;margin:16px auto 0"><p class="subtle">O tempo fica salvo neste navegador. Se sair do site enquanto estiver contando, o cronômetro continua quando você voltar.</p></div>
+    <div class="card" style="max-width:680px;margin:16px auto 0">
+      <div class="section-head"><h3>Sessões de hoje</h3><span class="subtle" id="todayTimerTotal">0 min</span></div>
+      <div id="todaySessionsList"></div>
+    </div>
   </section>
 
-  <section class="page" id="page-manual">
-    <div class="section-head"><div><h3>Manual da sua jornada</h3><div class="subtle">Um guia simples para estudar com constância e sem se esgotar.</div></div></div>
-    <div class="grid two">
-      <div class="card"><h3>Antes de estudar</h3><ol class="subtle"><li>Abra o plano do dia.</li><li>Separe água e materiais.</li><li>Escolha uma tarefa por vez.</li><li>Inicie o cronômetro ao começar.</li></ol></div>
-      <div class="card"><h3>Durante a sessão</h3><ol class="subtle"><li>Estude por cerca de 50 minutos.</li><li>Faça uma pausa de 10 minutos.</li><li>Alterne teoria, exemplos e exercícios.</li><li>Se travar, anote onde o raciocínio parou.</li></ol></div>
-      <div class="card"><h3>Ao terminar</h3><ol class="subtle"><li>Pause o cronômetro.</li><li>Registre dúvidas e erros importantes.</li><li>Marque a tarefa como concluída.</li><li>Agende revisões para 1, 7 e 30 dias.</li></ol></div>
-      <div class="card"><h3>Regras de cuidado</h3><ul class="subtle"><li>Domingo é descanso.</li><li>Não tente compensar tudo de uma vez.</li><li>Entender o erro vale mais que decorar a resposta.</li><li>Adapte o plano quando necessário.</li></ul></div>
+  <!-- ===== CADERNO DE ERROS ===== -->
+  <section class="page" id="page-erros">
+    <div class="section-head"><div><h3>Caderno de erros</h3><div class="subtle">Registre onde o raciocínio parou e transforme erro em revisão.</div></div><button class="btn" onclick="openErrorModal()">+ Registrar erro</button></div>
+    <div class="toolbar">
+      <select class="field" id="errFilterSubject" onchange="renderErrors()"><option value="all">Todas as matérias</option></select>
+      <select class="field" id="errFilterStatus" onchange="renderErrors()">
+        <option value="all">Todos os status</option>
+        <option value="Pendente">Pendente</option>
+        <option value="Revisado">Revisado</option>
+        <option value="Resolvido">Resolvido</option>
+      </select>
     </div>
-    <div class="card" style="margin-top:16px"><h3>Seu ciclo recomendado de 2 horas</h3><p class="subtle">09:00–09:50 • teoria e exemplos<br>09:50–10:00 • intervalo<br>10:00–10:50 • exercícios e correção<br>10:50–11:00 • registrar aprendizados e planejar revisão</p><p class="subtle">O horário pode mudar. Preserve os blocos de foco e as pausas.</p></div>
-    <div class="card" style="margin-top:16px"><h3>Quando travar</h3><p class="subtle">Em Física e Matemática, não procure a fórmula imediatamente. Primeiro: leia o enunciado, marque os dados, identifique o que a questão pede, faça um desenho quando ajudar, escolha a relação matemática e só então calcule.</p><p class="subtle" style="margin-bottom:0">Depois, registre no caderno de erros o ponto exato em que o raciocínio parou.</p></div>
-    <div class="card" style="margin-top:16px"><h3>Sua ordem de dificuldade</h3><p class="subtle">Do mais difícil ao mais fácil — é essa a ordem que organiza seu plano semanal:</p><ol class="rank-list"><li>Física</li><li>Matemática — trigonometria</li><li>Biologia</li><li>Geografia</li><li>Português — gramática e interpretação</li><li>Português — conteúdo</li><li>Língua Estrangeira</li><li>Educação Física</li><li>Filosofia</li><li>Sociologia</li><li>Química</li><li>Literatura</li><li>História</li><li>Matemática — geral</li></ol><p class="subtle" style="margin-bottom:0">As matérias do topo recebem mais espaço na semana. As demais entram em rodízio e manutenção. Quando seu domínio mudar, edite esta lista no código (array <code>subjects</code>) e ajuste o <code>dailyPattern</code>.</p></div>
-    <div class="card" style="margin-top:16px;background:#e2e8da"><h3>Plano flexível</h3><p class="subtle" style="margin-bottom:0">Este é um plano-base. Ajuste o ritmo conforme seu desempenho, semanas escolares e editais oficiais. Se não conseguir cumprir um dia, retome no próximo sem tentar compensar tudo de uma vez.</p></div>
+    <div class="card"><div id="errorList"></div></div>
   </section>
 
+  <!-- ===== REDAÇÃO ===== -->
+  <section class="page" id="page-redacao">
+    <div class="section-head"><div><h3>Laboratório de redação</h3><div class="subtle">Registre textos, temas e notas (ENEM ou FUVEST).</div></div><button class="btn" onclick="openEssayModal()">+ Nova redação</button></div>
+    <div class="grid stats stats3">
+      <div class="card"><div class="stat-label">Textos registrados</div><div class="stat-value" id="essayCount">0</div></div>
+      <div class="card"><div class="stat-label">Médias ENEM · FUVEST</div><div class="stat-value" id="essayAverage" style="font-size:20px">E — · F —</div></div>
+      <div class="card"><div class="stat-label">Meta</div><div class="stat-value">4/mês</div><div class="stat-foot">A partir de abril/2027</div></div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="font:600 18px Georgia,serif;margin:0 0 8px">Modelos de correção</h3>
+      <div class="grid two">
+        <div><strong>ENEM • 0 a 1.000</strong><p class="subtle">C1 Escrita formal • C2 Tema e repertório • C3 Argumentação • C4 Coesão • C5 Intervenção (0, 40, 80, 120, 160, 200 cada).</p></div>
+        <div><strong>FUVEST • estudo 0 a 30</strong><p class="subtle">Tema e organização • Coerência e argumentação • Escrita formal (0 a 10 cada). Rubrica didática, não oficial.</p></div>
+      </div>
+    </div>
+    <div class="card"><div id="essayList"></div></div>
+  </section>
+
+  <!-- ===== REVISÕES ===== -->
   <section class="page" id="page-revisoes">
-    <div class="section-head"><div><h3>Central de revisões</h3><div class="subtle">Revisar é puxar o conhecimento de volta à memória.</div></div><button class="btn" onclick="openReviewModal()">+ Agendar revisão</button></div>
-    <div class="grid two" style="margin-bottom:17px"><div class="card"><h3 style="font:600 19px Georgia,serif;margin:0 0 8px">Ciclo de revisão</h3><div class="item-list"><div class="list-item"><div><strong>Dia 1</strong><p>Tente explicar o conteúdo sem consultar.</p></div><span class="pill">Lembrar</span></div><div class="list-item"><div><strong>Dia 7</strong><p>Resolva algumas questões sobre o assunto.</p></div><span class="pill">Praticar</span></div><div class="list-item"><div><strong>Dia 30</strong><p>Revise os pontos frágeis e teste novamente.</p></div><span class="pill">Consolidar</span></div></div></div><div class="card"><h3 style="font:600 19px Georgia,serif;margin:0 0 8px">Dica de revisão</h3><p class="quote" style="font-size:17px">Feche o material e tente lembrar. Só depois confira.</p><p class="subtle">A revisão ativa ajuda a perceber o que você realmente aprendeu — e o que ainda precisa de atenção.</p></div></div>
+    <div class="section-head"><div><h3>Central de revisões</h3><div class="subtle">Ciclo ativo: Dia 1 (lembrar), Dia 7 (praticar), Dia 30 (consolidar).</div></div><button class="btn" onclick="openReviewModal()">+ Agendar revisão</button></div>
+    <div class="card" style="margin-bottom:14px"><div id="reviewTodayBox"></div></div>
     <div class="card"><div id="reviewList"></div></div>
   </section>
 
-  <div class="footer">JORNADA VESTIBULAR • feito para estudar com calma, intenção e constância</div>
+  <!-- ===== MANUAL & BACKUP ===== -->
+  <section class="page" id="page-manual">
+    <div class="section-head"><div><h3>Manual & Backup</h3><div class="subtle">Guia rápido, ordem de dificuldade e proteção dos seus dados.</div></div></div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Backup dos seus dados</h3>
+        <p class="subtle">Tudo fica salvo no navegador (localStorage). Exporte um backup para não perder se trocar de aparelho ou limpar o cache.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn" onclick="exportBackup()">⬇ Exportar backup (.json)</button>
+          <label class="btn secondary" style="cursor:pointer">⬆ Importar backup<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label>
+          <button class="btn ghost" onclick="resetAllData()">↺ Zerar tudo</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ciclo recomendado (PDF)</h3>
+        <p class="subtle">Bloco 1 (1h): teoria + resumo curto + exemplos resolvidos.<br>Bloco 2 (1h): 8–12 questões + correção + registrar onde travou.<br>Dentro de cada hora: ~50 min de foco + 10 min de pausa.</p>
+        <p class="subtle"><strong>Quando travar em Física/Matemática:</strong> leia o enunciado, marque os dados, identifique o que se pede, faça desenho se ajudar, escolha a relação matemática e só então calcule.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Sua ordem de dificuldade (14 matérias)</h3>
+      <ol class="rank-list" id="rankList"></ol>
+      <p class="subtle">As matérias do topo recebem mais blocos no cronograma; as demais entram em rodízio/manutenção.</p>
+    </div>
+  </section>
+
+  <div class="footer">JORNADA VESTIBULAR 2.0 • início em 21/12/2026 • constância com calma 🌿</div>
 </main>
 </div>
 
-<div class="modal-back" id="modalBack"><div class="modal"><h3 id="modalTitle"></h3><div id="modalBody"></div><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" id="modalSave">Salvar</button></div></div></div>
+<!-- MODAL -->
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn" id="modalSave">Salvar</button>
+    </div>
+  </div>
+</div>
 
 <script>
-/* ===== MATÉRIAS — ordenadas por dificuldade (do mais difícil ao mais fácil) ===== */
-const subjects=[
-{name:"Física",icon:"⚙️",level:"Prioridade alta",high:true,desc:"Interpretação de situações, conceitos e escolha de fórmulas."},
-{name:"Matemática",icon:"📐",level:"Trigonometria é prioridade",high:true,desc:"Trigonometria: prioridade alta. Demais tópicos: manutenção da base."},
-{name:"Biologia",icon:"🌱",level:"Prioridade alta",high:true,desc:"Processos, relações e leitura de esquemas."},
-{name:"Geografia",icon:"🌎",level:"Reforço",high:true,desc:"Mapas, gráficos e relações socioambientais."},
-{name:"Português",icon:"📖",level:"Gramática e interpretação",high:true,desc:"Gramática e interpretação: prioridade. Leitura e produção: manutenção."},
-{name:"Língua Estrangeira",icon:"🌐",level:"Manutenção",desc:"Leitura, vocabulário em contexto e interpretação."},
-{name:"Educação Física",icon:"🏃",level:"Manutenção",desc:"Corpo, saúde, esporte e sociedade."},
-{name:"Filosofia",icon:"💭",level:"Manutenção",desc:"Ideias, conceitos e argumentação."},
-{name:"Sociologia",icon:"👥",level:"Manutenção",desc:"Sociedade, cultura e pensamento social."},
-{name:"Química",icon:"🧪",level:"Manutenção",desc:"Conceitos, cálculos e interpretação de fenômenos."},
-{name:"Literatura",icon:"📚",level:"Manutenção",desc:"Movimentos literários, leitura e interpretação."},
-{name:"História",icon:"🏛️",level:"Manutenção",desc:"Contextos, processos históricos e relações."}
+/* ============================================================
+   JORNADA VESTIBULAR 2.0 — JavaScript completo
+   ============================================================ */
+
+const STORAGE_KEY = "jornadaVestibularV2";
+const LEGACY_KEY  = "jornadaVestibular";
+const START_ISO   = "2026-12-21";
+const END_ISO     = "2027-11-30";
+
+/* ===== 14 MATÉRIAS — ordem de dificuldade definida por você ===== */
+const subjects = [
+  {name:"Física", icon:"⚙️", level:"Prioridade alta", high:true, desc:"Interpretação de situações, conceitos e escolha de fórmulas."},
+  {name:"Matemática — Trigonometria", icon:"📐", level:"Prioridade alta", high:true, desc:"Razões, identidades, leis e aplicações. Reforço contínuo nas terças e com tarefas extras."},
+  {name:"Biologia", icon:"🌱", level:"Prioridade alta", high:true, desc:"Processos, relações e leitura de esquemas."},
+  {name:"Geografia", icon:"🌎", level:"Reforço", high:true, desc:"Mapas, gráficos e relações socioambientais."},
+  {name:"Português — Gramática e Interpretação", icon:"📖", level:"Prioridade alta", high:true, desc:"Gramática aplicada, sintaxe, coesão e interpretação de texto."},
+  {name:"Português — Conteúdo", icon:"📝", level:"Atenção", high:false, desc:"Leitura, gêneros textuais, argumentação e escrita formal."},
+  {name:"Língua Estrangeira", icon:"🌐", level:"Manutenção", desc:"Leitura, vocabulário em contexto e interpretação."},
+  {name:"Educação Física", icon:"🏃", level:"Manutenção", desc:"Corpo, saúde, esporte e sociedade."},
+  {name:"Filosofia", icon:"💭", level:"Manutenção", desc:"Ideias, conceitos e argumentação."},
+  {name:"Sociologia", icon:"👥", level:"Manutenção", desc:"Sociedade, cultura e pensamento social."},
+  {name:"Química", icon:"🧪", level:"Manutenção", desc:"Conceitos, cálculos e interpretação de fenômenos."},
+  {name:"Literatura", icon:"📚", level:"Manutenção", desc:"Movimentos literários, leitura e interpretação."},
+  {name:"História", icon:"🏛️", level:"Manutenção", desc:"Contextos, processos históricos e relações."},
+  {name:"Matemática — Geral", icon:"📐", level:"Manutenção", desc:"Base, funções, geometria, probabilidade e estatística."}
 ];
 
-const monthly=[
-["Dezembro/2026","Diagnóstico inicial; grandezas e unidades; movimento; células e ecologia; interpretação; frações e porcentagem; cartografia; química básica."],
-["Janeiro/2027","Cinemática; citologia; classes gramaticais; equações e funções básicas; cartografia; estrutura atômica e tabela periódica; história antiga e medieval."],
-["Fevereiro/2027","Leis de Newton e energia; mitose; sintaxe e concordância; funções; relevo; ligações químicas; Renascimento e expansão marítima."],
-["Março/2027","Gravitação, Kepler e hidrostática; genética; regência, crase e pontuação; função quadrática; clima e vegetação; reações químicas; Reforma."],
-["Abril/2027","Termologia e calorimetria; evolução; orações e coesão; geometria plana; hidrografia; estequiometria; Brasil Colônia."],
-["Maio/2027","Ondas e óptica; microbiologia e botânica; linguagem e variação linguística; geometria espacial; população; soluções; Brasil Império."],
-["Junho/2027","Óptica e eletrostática; fisiologia; período composto e vozes verbais; trigonometria: razões e aplicações; urbanização; termoquímica; República Velha."],
-["Julho/2027","Eletricidade e circuitos; fisiologia; argumentação; probabilidade e combinatória; globalização; cinética química; Era Vargas."],
-["Agosto/2027","Magnetismo e indução; ecologia; gramática aplicada; estatística; agricultura; equilíbrio químico; Segunda Guerra e Guerra Fria; literatura."],
-["Setembro/2027","Revisão por questões: mecânica, termologia, ondas, eletricidade; genética, ecologia, fisiologia; interpretação; questões ENEM/FUVEST."],
-["Outubro/2027","Provas anteriores, simulados, redação, revisão direcionada e gestão do tempo. Foque nos erros do caderno e nos temas que mais caem."],
-["Novembro/2027","Retas finais: as provas já começaram. Sem revisão geral — apenas revisão leve dos erros do caderno, simulados pontuais e temas de maior peso. Preserve sono, rotina e confiança."]
+/* ===== MESES DO PLANO (PDF) ===== */
+const monthly = [
+  ["Dezembro/2026","Diagnóstico inicial; grandezas e unidades; movimento; células e ecologia; interpretação; frações e porcentagem; cartografia; química básica."],
+  ["Janeiro/2027","Cinemática; citologia; classes gramaticais; equações e funções básicas; cartografia; estrutura atômica e tabela periódica; história antiga e medieval."],
+  ["Fevereiro/2027","Leis de Newton e energia; mitose; sintaxe e concordância; funções; relevo; ligações químicas; Renascimento e expansão marítima."],
+  ["Março/2027","Gravitação, Kepler e hidrostática; genética; regência, crase e pontuação; função quadrática; clima e vegetação; reações químicas; Reforma."],
+  ["Abril/2027","Termologia e calorimetria; evolução; orações e coesão; geometria plana; hidrografia; estequiometria; Brasil Colônia."],
+  ["Maio/2027","Ondas e óptica; microbiologia e botânica; linguagem e variação linguística; geometria espacial; população; soluções; Brasil Império."],
+  ["Junho/2027","Óptica e eletrostática; fisiologia; período composto e vozes verbais; trigonometria: razões e aplicações; urbanização; termoquímica; República Velha."],
+  ["Julho/2027","Eletricidade e circuitos; fisiologia; argumentação; probabilidade e combinatória; globalização; cinética química; Era Vargas."],
+  ["Agosto/2027","Magnetismo e indução; ecologia; gramática aplicada; estatística; agricultura; equilíbrio químico; Segunda Guerra e Guerra Fria; literatura."],
+  ["Setembro/2027","Revisão por questões: mecânica, termologia, ondas, eletricidade; genética, ecologia, fisiologia; interpretação; questões ENEM/FUVEST."],
+  ["Outubro/2027","Provas anteriores, simulados, redação, revisão direcionada e gestão do tempo. Foque nos erros do caderno e nos temas que mais caem."],
+  ["Novembro/2027","Retas finais: as provas já começaram. Sem revisão geral — apenas revisão leve dos erros do caderno, simulados pontuais e temas de maior peso. Preserve sono, rotina e confiança."]
 ];
 
-/* ===== Tarefas padrão — seguem o novo plano semanal ===== */
-const defaultTasks=[
-{title:"Física — teoria + exercícios",subject:"Física",day:"Segunda",done:false,hours:1},
-{title:"Matemática — trigonometria e base",subject:"Matemática",day:"Segunda",done:false,hours:1},
-{title:"Biologia — conteúdo + questões",subject:"Biologia",day:"Terça",done:false,hours:1},
-{title:"Português — gramática e interpretação",subject:"Português",day:"Terça",done:false,hours:1},
-{title:"Física — resolução passo a passo",subject:"Física",day:"Quarta",done:false,hours:1},
-{title:"Geografia — mapas e questões",subject:"Geografia",day:"Quarta",done:false,hours:1},
-{title:"Matemática — treino de problemas",subject:"Matemática",day:"Quinta",done:false,hours:1},
-{title:"Português — gramática contextualizada",subject:"Português",day:"Quinta",done:false,hours:1},
-{title:"Biologia — revisão ativa",subject:"Biologia",day:"Sexta",done:false,hours:1},
-{title:"Química — teoria + exercícios",subject:"Química",day:"Sexta",done:false,hours:1},
-{title:"Redação + revisão semanal",subject:"Redação",day:"Sábado",done:false,hours:2}
-];
-
-let data=JSON.parse(localStorage.getItem("jornadaVestibular")||"null")||{tasks:defaultTasks,errors:[],essays:[],reviews:[],levels:{}};
-if(!data.startDate)data.startDate="2026-12-21";
-let save=()=>localStorage.setItem("jornadaVestibular",JSON.stringify(data));
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-function setPage(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  let titles={
-    inicio:["SEU CANTINHO DE ESTUDOS","Bom dia! Vamos avançar? 🌿"],
-    cronograma:["PLANEJAMENTO","Seu caminho, etapa por etapa"],
-    materias:["ACOMPANHAMENTO","Conheça seu progresso"],
-    erros:["APRENDER COM OS ERROS","Cada tentativa ensina algo"],
-    redacao:["ESCRITA E ARGUMENTAÇÃO","Sua voz também se desenvolve"],
-    revisoes:["MEMÓRIA DE LONGO PRAZO","Revisar faz parte de aprender"],
-    cronometro:["TEMPO DE FOCO","Seu tempo, no seu ritmo"],
-    manual:["GUIA DE ESTUDOS","Como seguir sua jornada"]
-  };
-  $("pageEyebrow").textContent=titles[page][0];
-  $("pageTitle").textContent=titles[page][1];
-  renderAll();
-}
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
-
-function renderHome(){
-  let tasks=data.tasks;
-  let done=tasks.filter(t=>t.done);
-  $("hoursStat").textContent=done.reduce((a,t)=>a+(+t.hours||0),0)+"h";
-  $("doneStat").textContent=done.length;
-  $("essayStat").textContent=data.essays.length;
-  $("errorStat").textContent=data.errors.length;
-  let today=new Date().toLocaleDateString("pt-BR",{weekday:"long"});
-  let map={"segunda-feira":"Segunda","terça-feira":"Terça","quarta-feira":"Quarta","quinta-feira":"Quinta","sexta-feira":"Sexta","sábado":"Sábado","domingo":"Domingo"};
-  let day=map[today]||"Segunda";
-  let todays=tasks.filter(t=>t.day===day);
-  if(!todays.length)todays=tasks.filter(t=>t.day==="Segunda").slice(0,2);
-  $("todayTasks").innerHTML=todays.map((t)=>`<div class="task"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${tasks.indexOf(t)})"><div class="task-main"><strong>${esc(t.title)}</strong><small>${esc(t.subject)} • ${t.hours}h</small></div><span class="tag">${t.done?"Feito":"Pendente"}</span></div>`).join("")||'<div class="empty">Nenhuma tarefa para hoje. Aproveite seu descanso!</div>';
-  let pct=todays.length?Math.round(todays.filter(t=>t.done).length/todays.length*100):0;
-  $("taskProgress").style.width=pct+"%";
-  $("taskProgressText").textContent=pct+"%";
-  let weekDone=done.reduce((a,t)=>a+(+t.hours||0),0);
-  $("weeklyProgress").style.width=Math.min(100,weekDone/12*100)+"%";
-  $("weeklyText").textContent=`${weekDone} de 12 horas registradas (contagem acumulada das tarefas marcadas).`;
-  let days=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
-  let full=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-  $("week").innerHTML=days.map((d,i)=>{let n=tasks.filter(t=>t.day===full[i]).length;return `<div class="day"><b>${d}</b><span>${n}</span><small>${i===6?"Descanso":"blocos"}</small></div>`}).join("");
-}
-function toggleTask(i){data.tasks[i].done=!data.tasks[i].done;save();renderAll()}
-
-function renderSchedule(){
-  let mf=$("monthFilter").value,sf=$("subjectFilter").value;
-  let html=monthly.map((m,i)=>({m,i})).filter(x=>mf==="all"||mf===String(x.i)).map(({m,i})=>`<div class="list-item"><div><strong>${m[0]}</strong><p>${m[1]}</p></div><span class="pill">Plano-base</span></div>`).join("");
-  let custom=data.tasks.filter(t=>(sf==="all"||t.subject===sf));
-  if(sf!=="all")html+=custom.map(t=>`<div class="list-item"><div><strong>${esc(t.title)}</strong><p>${esc(t.day)} • ${esc(t.subject)} • ${t.hours}h</p></div><span class="pill">${t.done?"Concluída":"Tarefa"}</span></div>`).join("");
-  $("scheduleList").innerHTML=html||'<div class="empty">Nenhum item para esse filtro.</div>';
-}
-
-function renderSubjects(){
-  $("subjectGrid").innerHTML=subjects.map(s=>{
-    let val=data.levels[s.name]||"Em andamento";
-    return `<div class="card subject"><div class="subject-top"><span class="subject-icon">${s.icon}</span><span class="level ${s.high?"high":""}">${s.level}</span></div><h4>${s.name}</h4><p>${s.desc}</p><label class="subtle">Seu domínio</label><select class="field" style="margin-top:6px" onchange="setLevel('${s.name}',this.value)"><option ${val==="Em andamento"?"selected":""}>Em andamento</option><option ${val==="Preciso reforçar"?"selected":""}>Preciso reforçar</option><option ${val==="Estou segura"?"selected":""}>Estou segura</option></select></div>`;
-  }).join("");
-}
-function setLevel(n,v){data.levels[n]=v;save()}
-
-function renderErrors(){
-  $("errorList").innerHTML=data.errors.length?data.errors.slice().reverse().map(e=>`<div class="list-item"><div><strong>${esc(e.subject)} — ${esc(e.topic)}</strong><p><b>Onde travei:</b> ${esc(e.reason)}<br><b>O que aprendi:</b> ${esc(e.lesson||"Ainda vou revisar")}</p></div><span class="pill">${esc(e.date)}</span></div>`).join(""):'<div class="empty">Seu caderno está vazio. Quando uma questão te desafiar, registre aqui o que aconteceu.</div>';
-}
-
-function renderEssays(){
-  let a=data.essays;
-  $("essayCount").textContent=a.length;
-  $("essayStat").textContent=a.length;
-  let enem=a.filter(x=>(x.model||"ENEM")==="ENEM").map(x=>Number(x.score)).filter(Number.isFinite),
-      fuvest=a.filter(x=>x.model==="FUVEST").map(x=>Number(x.score)).filter(Number.isFinite);
-  $("essayAverage").textContent=`E ${enem.length?(enem.reduce((x,y)=>x+y,0)/enem.length).toFixed(0):"—"} · F ${fuvest.length?(fuvest.reduce((x,y)=>x+y,0)/fuvest.length).toFixed(1):"—"}`;
-  $("essayList").innerHTML=a.length?a.slice().reverse().map(e=>{
-    let model=e.model||"ENEM",c=e.competencies||[],
-        names=model==="FUVEST"?["Tema e organização","Coerência e argumentação","Escrita formal"]:["C1","C2","C3","C4","C5"];
-    let max=model==="FUVEST"?10:200;
-    let detail=c.length?`<p>${c.map((v,i)=>`${names[i]}: ${v}/${max}`).join(" • ")}</p>`:"";
-    return `<div class="list-item"><div><strong>${esc(e.theme)}</strong><p>${esc(model)} • ${esc(e.date)} • ${esc(e.notes||"Sem observações")}</p>${detail}</div><span class="pill">${e.score!==""&&e.score!=null?esc(e.score)+(model==="FUVEST"?"/30":"/1000"):"Sem nota"}</span></div>`;
-  }).join(""):'<div class="empty">Registre sua primeira redação para acompanhar sua evolução.</div>';
-}
-
-function renderReviews(){
-  $("reviewList").innerHTML=data.reviews.length?data.reviews.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((r,i)=>`<div class="list-item"><div><strong>${esc(r.topic)}</strong><p>${esc(r.subject)} • ${esc(r.kind)}</p></div><span class="pill">${esc(r.date)}</span></div>`).join(""):'<div class="empty">Nenhuma revisão agendada. Use o ciclo de 1, 7 e 30 dias após estudar um conteúdo.</div>';
-}
-
-function renderAll(){renderHome();renderSchedule();renderSubjects();renderSubjectMonth();renderErrors();renderEssays();renderReviews()}
-
-function openModal(title,body,handler){
-  $("modalTitle").textContent=title;
-  $("modalBody").innerHTML=body;
-  $("modalSave").onclick=handler;
-  $("modalBack").classList.add("open");
-}
-function closeModal(){$("modalBack").classList.remove("open")}
-function subjectOptions(){return subjects.map(s=>`<option>${s.name}</option>`).join("")}
-
-function openTaskModal(){
-  openModal("Adicionar tarefa",`<div class="form-grid"><label class="full">O que você vai estudar?<input class="field" id="fTitle" placeholder="Ex.: Trigonometria — questões de aplicação"></label><label>Matéria<select class="field" id="fSubject">${subjectOptions()}<option>Redação</option></select></label><label>Dia<select class="field" id="fDay">${["Segunda","Terça","Quarta","Quinta","Sexta","Sábado"].map(d=>`<option>${d}</option>`).join("")}</select></label><label>Duração (horas)<input class="field" id="fHours" type="number" min=".25" max="5" step=".25" value="1"></label></div>`,()=>{
-    let title=$("fTitle").value.trim();if(!title)return alert("Digite o nome da tarefa.");
-    data.tasks.push({title,subject:$("fSubject").value,day:$("fDay").value,hours:+$("fHours").value||1,done:false});
-    save();closeModal();renderAll();
-  });
-}
-
-function openErrorModal(){
-  openModal("Registrar uma questão difícil",`<div class="form-grid"><label>Matéria<select class="field" id="eSubject">${subjectOptions()}</select></label><label>Data<input class="field" id="eDate" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label class="full">Assunto da questão<input class="field" id="eTopic" placeholder="Ex.: Razões trigonométricas"></label><label class="full">Onde você travou?<textarea class="field" id="eReason" placeholder="Não consegui identificar o primeiro passo..."></textarea></label><label class="full">O que aprendeu com a correção?<textarea class="field" id="eLesson" placeholder="Depois de desenhar o triângulo, percebi..."></textarea></label></div>`,()=>{
-    let topic=$("eTopic").value.trim(),reason=$("eReason").value.trim();
-    if(!topic||!reason)return alert("Preencha o assunto e onde você travou.");
-    data.errors.push({subject:$("eSubject").value,topic,reason,lesson:$("eLesson").value,date:$("eDate").value});
-    save();closeModal();renderAll();
-  });
-}
-
-function openEssayModal(){
-  openModal("Avaliar redação",`<div class="form-grid"><label class="full">Modelo de correção<select class="field" id="wModel"><option value="ENEM">ENEM — cinco competências (0 a 1.000)</option><option value="FUVEST">FUVEST — três critérios de estudo (0 a 30)</option></select></label><div class="full subtle" id="modelHelp">Cada competência recebe 0, 40, 80, 120, 160 ou 200 pontos.</div><label class="full">Tema da redação<input class="field" id="wTheme" placeholder="Digite o tema"></label><label>Data<input class="field" id="wDate" type="date" value="2026-12-21"></label><div class="full" id="scoreFields"></div><label class="full">Nota total calculada<input class="field" id="wTotal" readonly value="Selecione as notas para calcular"></label><label class="full">Observações e comentários<textarea class="field" id="wNotes" placeholder="Pontos fortes, o que melhorar e exemplos..."></textarea></label></div>`,()=>{
-    let theme=$("wTheme").value.trim(),model=$("wModel").value,vals=Array.from(document.querySelectorAll(".essay-score")).map(el=>el.value);
-    if(!theme)return alert("Digite o tema.");
-    if(vals.some(v=>v===""))return alert("Preencha todos os critérios para calcular a nota.");
-    let score=vals.reduce((a,v)=>a+Number(v),0);
-    data.essays.push({theme,date:$("wDate").value,model,score,competencies:vals.map(Number),notes:$("wNotes").value});
-    save();closeModal();renderAll();
-  });
-  function buildFields(){
-    let model=$("wModel").value,isFuvest=model==="FUVEST",
-        labels=isFuvest?["Desenvolvimento do tema e organização do texto","Coerência e articulação dos argumentos","Domínio da escrita formal"]:["Competência 1 — Escrita formal","Competência 2 — Tema e repertório","Competência 3 — Argumentação","Competência 4 — Coesão","Competência 5 — Proposta de intervenção"];
-    let values=isFuvest?Array.from({length:11},(_,i)=>i):[0,40,80,120,160,200];
-    $("modelHelp").textContent=isFuvest?"Avalie cada critério de 0 a 10. A soma vai até 30; esta é uma escala didática própria do site, não a nota oficial da FUVEST.":"Dê de 0 a 200 para cada competência, em intervalos de 40 pontos. A soma vai até 1.000.";
-    $("scoreFields").innerHTML=`<div class="form-grid">${labels.map((label,i)=>`<label>${label}<select class="field essay-score"><option value="">Selecione</option>${values.map(v=>`<option value="${v}">${v}</option>`).join("")}</select></label>`).join("")}</div>`;
-    document.querySelectorAll(".essay-score").forEach(el=>el.addEventListener("change",updateTotal));
-    updateTotal();
-  }
-  function updateTotal(){
-    let vals=Array.from(document.querySelectorAll(".essay-score")).map(el=>el.value),model=$("wModel").value,max=model==="FUVEST"?30:1000;
-    $("wTotal").value=vals.some(v=>v==="")?"Preencha todos os critérios":vals.reduce((a,v)=>a+Number(v),0)+" / "+max;
-  }
-  $("wModel").addEventListener("change",buildFields);
-  buildFields();
-}
-
-function openReviewModal(){
-  openModal("Agendar revisão",`<div class="form-grid"><label class="full">Conteúdo para revisar<input class="field" id="rTopic" placeholder="Ex.: Leis de Newton"></label><label>Matéria<select class="field" id="rSubject">${subjectOptions()}</select></label><label>Tipo<select class="field" id="rKind"><option>Dia 1 — lembrar</option><option>Dia 7 — praticar</option><option>Dia 30 — consolidar</option></select></label><label class="full">Data da revisão<input class="field" id="rDate" type="date" value="${new Date().toISOString().slice(0,10)}"></label></div>`,()=>{
-    let topic=$("rTopic").value.trim();if(!topic)return alert("Digite o conteúdo.");
-    data.reviews.push({topic,subject:$("rSubject").value,kind:$("rKind").value,date:$("rDate").value});
-    save();closeModal();renderAll();
-  });
-}
-
-$("modalBack").addEventListener("click",e=>{if(e.target===$("modalBack"))closeModal()});
-
-/* ---- Cronômetro ---- */
-let timerSeconds=Number(localStorage.getItem("jvTimerSeconds")||0);
-let timerStarted=Number(localStorage.getItem("jvTimerStarted")||0);
-let timerInterval=null;
-function timerValue(){return timerSeconds+(timerStarted?Math.max(0,Math.floor((Date.now()-timerStarted)/1000)):0)}
-function fmtTimer(n){let h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
-function drawTimer(){let el=$("timerDisplay");if(el)el.textContent=fmtTimer(timerValue());if($("timerStatus"))$("timerStatus").textContent=timerStarted?"Sessão em andamento. Foque no próximo passo.":timerSeconds?"Sessão pausada.":"Pronto para começar."}
-function startTimer(){if(timerStarted)return;timerStarted=Date.now();localStorage.setItem("jvTimerStarted",String(timerStarted));if(!timerInterval)timerInterval=setInterval(drawTimer,1000);drawTimer()}
-function pauseTimer(){if(timerStarted){timerSeconds=timerValue();timerStarted=0;localStorage.setItem("jvTimerSeconds",String(timerSeconds));localStorage.removeItem("jvTimerStarted")}if(timerInterval){clearInterval(timerInterval);timerInterval=null}drawTimer()}
-function resetTimer(){pauseTimer();timerSeconds=0;localStorage.setItem("jvTimerSeconds","0");drawTimer()}
-
-/* ===== Plano semanal — prioriza as matérias mais difíceis ===== */
-const dailyPattern=[
-  ["Segunda","Física","Matemática"],
-  ["Terça","Biologia","Português"],
-  ["Quarta","Física","Geografia"],
-  ["Quinta","Matemática","Português"],
-  ["Sexta","Biologia","Química"],
-  ["Sábado","Redação","Revisão geral"]
-];
-
-const extraMonthlyFocus={
-"Filosofia":["Filosofia antiga: mito, razão, Sócrates e Platão","Aristóteles, ética e política","Filosofia medieval e relação entre fé e razão","Filosofia moderna: racionalismo e empirismo","Iluminismo e contrato social","Ética, liberdade e responsabilidade","Política, poder e Estado","Conhecimento, ciência e verdade","Existencialismo e ética contemporânea","Revisão de autores e conceitos por questões","Questões interdisciplinares e repertório","Revisão dos conceitos com maior dificuldade"],
-"Sociologia":["Cultura, sociedade e socialização","Instituições sociais e grupos","Desigualdade social e estratificação","Trabalho, produção e capitalismo","Cidadania, direitos e movimentos sociais","Estado, democracia e participação política","Indústria cultural e meios de comunicação","Globalização e relações de trabalho","Identidade, diversidade e relações sociais","Questões sobre sociedade brasileira","Revisão por temas e atualidades","Revisão dos conceitos com maior dificuldade"],
-"Literatura":["Gêneros literários e leitura interpretativa","Trovadorismo e Humanismo","Classicismo, Barroco e Arcadismo","Romantismo brasileiro","Realismo, Naturalismo e Parnasianismo","Simbolismo e Pré-Modernismo","Modernismo: fases e autores","Literatura contemporânea e leitura de obras","Comparação de textos e escolas literárias","Questões de interpretação literária","Revisão de movimentos e obras","Revisão de leituras e pontos frágeis"],
-"Língua Estrangeira":["Estratégias de leitura: ideia central e palavras-chave","Cognatos, falsos cognatos e contexto","Pronomes, conectivos e referência textual","Vocabulário em textos jornalísticos","Tirinhas, anúncios e textos multimodais","Tempos verbais em contexto","Inferência, opinião e intenção do autor","Vocabulário de ciência e meio ambiente","Textos culturais e sociais","Questões anteriores e leitura cronometrada","Simulados de interpretação","Revisão de vocabulário e estratégias"],
-"Educação Física":["Corpo, movimento e saúde","Esporte, regras e inclusão","Atividade física e qualidade de vida","Lazer, cultura e sociedade","Ginástica e práticas corporais","Dança e expressão corporal","Lutas e respeito às diferenças","Padrões corporais e mídia","Esporte, gênero e inclusão","Questões interdisciplinares","Revisão por questões","Revisão de conceitos e atualidades"]
+/* ===== FOCO MENSAL DAS MATÉRIAS QUE NÃO APARECEM DIRETO NA LINHA DO MÊS ===== */
+const extraMonthlyFocus = {
+  "Filosofia":["Filosofia antiga: mito, razão, Sócrates e Platão","Aristóteles, ética e política","Filosofia medieval e relação entre fé e razão","Filosofia moderna: racionalismo e empirismo","Iluminismo e contrato social","Ética, liberdade e responsabilidade","Política, poder e Estado","Conhecimento, ciência e verdade","Existencialismo e ética contemporânea","Revisão de autores e conceitos por questões","Questões interdisciplinares e repertório","Revisão dos conceitos com maior dificuldade"],
+  "Sociologia":["Cultura, sociedade e socialização","Instituições sociais e grupos","Desigualdade social e estratificação","Trabalho, produção e capitalismo","Cidadania, direitos e movimentos sociais","Estado, democracia e participação política","Indústria cultural e meios de comunicação","Globalização e relações de trabalho","Identidade, diversidade e relações sociais","Questões sobre sociedade brasileira","Revisão por temas e atualidades","Revisão dos conceitos com maior dificuldade"],
+  "Literatura":["Gêneros literários e leitura interpretativa","Trovadorismo e Humanismo","Classicismo, Barroco e Arcadismo","Romantismo brasileiro","Realismo, Naturalismo e Parnasianismo","Simbolismo e Pré-Modernismo","Modernismo: fases e autores","Literatura contemporânea e leitura de obras","Comparação de textos e escolas literárias","Questões de interpretação literária","Revisão de movimentos e obras","Revisão de leituras e pontos frágeis"],
+  "Língua Estrangeira":["Estratégias de leitura: ideia central e palavras-chave","Cognatos, falsos cognatos e contexto","Pronomes, conectivos e referência textual","Vocabulário em textos jornalísticos","Tirinhas, anúncios e textos multimodais","Tempos verbais em contexto","Inferência, opinião e intenção do autor","Vocabulário de ciência e meio ambiente","Textos culturais e sociais","Questões anteriores e leitura cronometrada","Simulados de interpretação","Revisão de vocabulário e estratégias"],
+  "Educação Física":["Corpo, movimento e saúde","Esporte, regras e inclusão","Atividade física e qualidade de vida","Lazer, cultura e sociedade","Ginástica e práticas corporais","Dança e expressão corporal","Lutas e respeito às diferenças","Padrões corporais e mídia","Esporte, gênero e inclusão","Questões interdisciplinares","Revisão por questões","Revisão de conceitos e atualidades"]
 };
 
-const focusFor=(month,subject)=>{
-  const mi=monthly.indexOf(month);
-  if(mi===11){
-    if(subject==="Redação")return "Repertório e estrutura";
-    if(subject==="Revisão geral")return "Erros e pontos fracos";
-    return "Erros do caderno e temas de maior peso";
-  }
-  if(extraMonthlyFocus[subject])return extraMonthlyFocus[subject][mi]||"Revisão dos conceitos com maior dificuldade";
-  const rules={
-    "Física":[[/diagnóstico|grandezas e unidades|movimento|cinemática|leis de newton|energia|gravitação|kepler|hidrostática|termologia|calorimetria|ondas|óptica|eletrostática|eletricidade|circuitos|magnetismo|indução|mecânica/gi]],
-    "Biologia":[[/células|ecologia|citologia|mitose|genética|evolução|microbiologia|botânica|fisiologia/gi]],
-    "Geografia":[[/cartografia|relevo|clima|vegetação|hidrografia|população|urbanização|globalização|agricultura/gi]],
-    "Português":[[/interpretação|classes gramaticais|sintaxe|concordância|regência|crase|pontuação|orações|coesão|linguagem|variação linguística|argumentação|gramática|literatura/gi]],
-    "Matemática":[[/frações|porcentagem|equações|funções|função quadrática|geometria plana|geometria espacial|trigonometria|probabilidade|combinatória|estatística/gi]],
-    "Química":[[/química básica|estrutura atômica|tabela periódica|ligações químicas|reações químicas|estequiometria|soluções|termoquímica|cinética química|equilíbrio químico/gi]],
-    "História":[[/história antiga e medieval|renascimento|expansão marítima|reforma|brasil colônia|brasil império|república velha|era vargas|segunda guerra|guerra fria/gi]]
-  };
-  const re=(rules[subject]||[])[0]?.[0];
-  if(!re)return subject==="Redação"?"Produção textual e repertório":subject==="Revisão geral"?"Revisão e reescrita":"Leitura e questões de vestibular";
-  const matches=[...month[1].matchAll(re)].map(x=>x[0]);
-  return matches.length?matches.join(", "):subject==="Português"?"Interpretação de texto e escrita formal":subject==="Matemática"?"Resolução de problemas e revisão da base":subject==="História"?"Contextos históricos do período e relações entre processos":"Revisão e questões do conteúdo do mês";
+/* ===== TRIGONOMETRIA — prioridade sua, reforço contínuo ===== */
+const trigFocus = [
+  "Revisão de razões trigonométricas e triângulo retângulo",
+  "Seno, cosseno e tangente: valores notáveis",
+  "Lei dos senos e lei dos cossenos",
+  "Identidades trigonométricas fundamentais",
+  "Equações trigonométricas simples",
+  "Círculo trigonométrico e redução ao 1º quadrante",
+  "Trigonometria: razões e aplicações (PDF)",
+  "Funções trigonométricas e gráficos",
+  "Trigonometria em questões ENEM/FUVEST",
+  "Revisão de trigonometria por questões",
+  "Trigonometria: erros e pontos fracos",
+  "Trigonometria: revisão leve dos erros"
+];
+
+/* ===== REGRAS DE EXTRAÇÃO DE FOCO DO PDF ===== */
+const RE_FIS = /diagnóstico|grandezas e unidades|movimento|cinemática|leis de newton|energia|gravitação|kepler|hidrostática|termologia|calorimetria|ondas|óptica|eletrostática|eletricidade|circuitos|magnetismo|indução|mecânica/gi;
+const RE_BIO = /células|ecologia|citologia|mitose|genética|evolução|microbiologia|botânica|fisiologia/gi;
+const RE_GEO = /cartografia|relevo|clima|vegetação|hidrografia|população|urbanização|globalização|agricultura/gi;
+const RE_QUI = /química básica|estrutura atômica|tabela periódica|ligações químicas|reações químicas|estequiometria|soluções|termoquímica|cinética química|equilíbrio químico/gi;
+const RE_HIS = /história antiga e medieval|renascimento|expansão marítima|reforma|brasil colônia|brasil império|república velha|era vargas|segunda guerra|guerra fria/gi;
+const RE_MAT = /frações|porcentagem|equações|funções|função quadrática|geometria plana|geometria espacial|probabilidade|combinatória|estatística/gi;
+const RE_PT_GRAM = /interpretação|classes gramaticais|sintaxe|concordância|regência|crase|pontuação|orações|coesão|gramática|período composto|vozes verbais/gi;
+const RE_PT_CONT = /linguagem|variação linguística|argumentação|leitura|produção|gêneros|escrita/gi;
+
+/* ===== PADRÃO DIÁRIO DO PDF (2 blocos de 1h, seg–sáb) ===== */
+const PDF_PATTERN = {
+  1:[{subj:"Física",mode:"theory"},{subj:"Português",mode:"exercises",pt:"gram"}],
+  2:[{subj:"Biologia",mode:"theory"},{subj:"Matemática",mode:"exercises",math:true}],
+  3:[{subj:"Português",mode:"theory",pt:"conteudo"},{subj:"Geografia",mode:"exercises"}],
+  4:[{subj:"Física",mode:"theory"},{subj:"Química",mode:"exercises"}],
+  5:[{subj:"Biologia",mode:"theory"},{subj:"História",mode:"exercises"}],
+  6:[{subj:"Redação",mode:"redacao"},{subj:"Revisão geral",mode:"revisao"}]
 };
 
+/* ===== HELPERS ===== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad2 = n => String(n).padStart(2, "0");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function iso(d){
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function parseISO(s){
+  const [y,m,d] = s.split("-").map(Number);
+  return new Date(y, m-1, d, 12, 0, 0);
+}
+function todayISO(){ return iso(new Date()); }
+function addDays(isoStr, n){
+  const d = parseISO(isoStr);
+  d.setDate(d.getDate() + n);
+  return iso(d);
+}
+function formatBR(isoStr){
+  if(!isoStr) return "";
+  const [y,m,d] = isoStr.split("-");
+  return `${d}/${m}/${y}`;
+}
+function weekdayShort(dt){
+  return dt.toLocaleDateString("pt-BR",{weekday:"long"}).replace("-feira","");
+}
+function formatBRFull(isoStr){
+  const dt = parseISO(isoStr);
+  const [y,m,d] = isoStr.split("-");
+  return `${d}/${m}/${y} • ${weekdayShort(dt)}`;
+}
+function getMonthIndex(date){
+  const y = date.getFullYear();
+  const m = date.getMonth() + 1;
+  const idx = (y - 2026) * 12 + (m - 12);
+  return (idx >= 0 && idx <= 11) ? idx : -1;
+}
 function monthDateList(i){
-  let y=2026+Math.floor((11+i)/12),m=(11+i)%12;
-  let start=new Date(y,m,1),end=new Date(y,m+1,0),out=[];
-  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
-    if(d.getDay()>=1&&d.getDay()<=6&&(i!==0||d.getDate()>=21))out.push(new Date(d));
+  const y = 2026 + Math.floor((11 + i) / 12);
+  const m = (11 + i) % 12;
+  const start = new Date(y, m, 1, 12);
+  const end = new Date(y, m + 1, 0, 12);
+  const out = [];
+  for(let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)){
+    if(d.getDay() >= 1 && d.getDay() <= 6 && (i !== 0 || d.getDate() >= 21)){
+      out.push(iso(d));
+    }
   }
   return out;
 }
+function formatHours(h){
+  const r = Math.round(h * 10) / 10;
+  return (Number.isInteger(r) ? r : r.toFixed(1)) + "h";
+}
 
-function dailyItems(date,monthIndex){
-  let m=monthly[monthIndex],dow=date.getDay(),pattern=dailyPattern[dow-1];
-  if(monthIndex===11){
-    return pattern.map((subject)=>{
-      let isRedacao=subject==="Redação",isRevisao=subject==="Revisão geral";
-      let focus=focusFor(m,subject);
-      let activity=isRedacao?"Leia repertórios e revise a estrutura da dissertação. Sem pressão de escrever texto completo.":
-        isRevisao?"Releia o caderno de erros e faça 5 questões dos temas mais recorrentes.":
-        "Revisão leve: releia resumos e faça 5 questões. Sem conteúdo novo.";
-      return {subject,focus,activity,hours:1};
-    });
+/* ===== DADOS / PERSISTÊNCIA ===== */
+function freshData(){
+  return {
+    version: 2,
+    blocks: {},
+    extraTasks: [],
+    sessions: [],
+    errors: [],
+    essays: [],
+    reviews: [],
+    levels: {},
+    pauses: {},
+    theme: "light"
+  };
+}
+function mapOldSubject(s){
+  if(!s) return "Física";
+  if(s === "Matemática") return "Matemática — Geral";
+  if(s === "Português") return "Português — Gramática e Interpretação";
+  if(subjects.some(x => x.name === s)) return s;
+  if(s === "Redação" || s === "Revisão geral") return s;
+  return s;
+}
+function normalizeData(d){
+  const out = Object.assign(freshData(), d || {});
+  out.blocks = out.blocks || {};
+  out.extraTasks = Array.isArray(out.extraTasks) ? out.extraTasks : [];
+  out.sessions = Array.isArray(out.sessions) ? out.sessions : [];
+  out.errors = Array.isArray(out.errors) ? out.errors : [];
+  out.essays = Array.isArray(out.essays) ? out.essays : [];
+  out.reviews = Array.isArray(out.reviews) ? out.reviews : [];
+  out.levels = out.levels || {};
+  out.pauses = out.pauses || {};
+  out.theme = out.theme || "light";
+  out.errors.forEach(e => { if(!e.id) e.id = uid(); if(!e.status) e.status = "Pendente"; });
+  out.essays.forEach(e => { if(!e.id) e.id = uid(); });
+  out.reviews.forEach(r => { if(!r.id) r.id = uid(); if(typeof r.done !== "boolean") r.done = false; if(r.doneDate === undefined) r.doneDate = null; });
+  out.extraTasks.forEach(t => { if(!t.id) t.id = uid(); if(typeof t.done !== "boolean") t.done = false; });
+  out.sessions.forEach(s => { if(!s.id) s.id = uid(); });
+  return out;
+}
+function loadData(){
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){
+    try { return normalizeData(JSON.parse(raw)); } catch(e){}
   }
-  return pattern.map((subject,j)=>{
-    let focus=focusFor(m,subject);
-    let activity=subject==="Redação"?"Planejar e escrever um texto; revisar tema, tese e argumentos.":
-      subject==="Revisão geral"?"Revisão ativa: refazer erros, fórmulas e 5–10 questões da semana.":
-      j===0?"Estudar a teoria, fazer resumo curto e resolver exemplos guiados.":
-      "Resolver 8–12 questões; corrigir e registrar onde o raciocínio travou.";
-    return {subject,focus,activity,hours:1};
+  const legacy = localStorage.getItem(LEGACY_KEY);
+  if(legacy){
+    try {
+      const old = JSON.parse(legacy);
+      const d = freshData();
+      d.errors = (old.errors || []).map(e => ({
+        id: uid(), subject: mapOldSubject(e.subject), topic: e.topic || "",
+        reason: e.reason || "", lesson: e.lesson || "", date: e.date || todayISO(), status: "Pendente"
+      }));
+      d.essays = (old.essays || []).map(e => ({
+        id: uid(), theme: e.theme || "", date: e.date || todayISO(), model: e.model || "ENEM",
+        score: e.score, competencies: e.competencies || [], notes: e.notes || ""
+      }));
+      d.reviews = (old.reviews || []).map(r => ({
+        id: uid(), topic: r.topic || "", subject: mapOldSubject(r.subject),
+        kind: r.kind || "Dia 1 — lembrar", date: r.date || todayISO(), done: false, doneDate: null
+      }));
+      Object.keys(old.levels || {}).forEach(k => { d.levels[mapOldSubject(k)] = old.levels[k]; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+      return d;
+    } catch(e){}
+  }
+  return freshData();
+}
+let data = loadData();
+let save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+/* ===== TEMA ===== */
+function applyTheme(){
+  const t = data.theme || "light";
+  document.body.dataset.theme = t;
+  const btn = $("themeBtn");
+  if(btn) btn.textContent = t === "dark" ? "☀️ Claro" : "🌙 Escuro";
+}
+function toggleTheme(){
+  data.theme = (data.theme === "dark") ? "light" : "dark";
+  save(); applyTheme();
+}
+
+/* ===== NAVEGAÇÃO ===== */
+function setPage(page){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+  const titles = {
+    inicio:["SEU CANTINHO DE ESTUDOS","Bom dia! Vamos avançar? 🌿"],
+    cronograma:["CRONOGRAMA DO PDF","Seu caminho, etapa por etapa"],
+    materias:["ACOMPANHAMENTO","Suas 14 matérias"],
+    cronometro:["TEMPO DE FOCO","Seu tempo, no seu ritmo"],
+    erros:["APRENDER COM OS ERROS","Cada tentativa ensina algo"],
+    redacao:["ESCRITA E ARGUMENTAÇÃO","Sua voz também se desenvolve"],
+    revisoes:["MEMÓRIA DE LONGO PRAZO","Revisar faz parte de aprender"],
+    manual:["GUIA & BACKUP","Como seguir sua jornada"]
+  };
+  if(titles[page]){
+    $("pageEyebrow").textContent = titles[page][0];
+    $("pageTitle").textContent = titles[page][1];
+  }
+  renderAll();
+}
+
+/* ===== FOCO / EXTRAÇÃO ===== */
+function extractFocus(month, re, fallback){
+  const matches = [...month[1].matchAll(re)].map(x => x[0]);
+  const uniq = [...new Set(matches)];
+  return uniq.length ? uniq.join(", ") : fallback;
+}
+function novFocus(subject){
+  if(subject === "Redação") return "Repertório e estrutura";
+  if(subject === "Revisão geral") return "Erros e pontos fracos";
+  if(subject.startsWith("Matemática")) return "Revisão leve de erros de matemática e trigonometria";
+  if(subject.startsWith("Português")) return "Revisão leve de gramática, interpretação e repertório";
+  return "Erros do caderno e temas de maior peso";
+}
+function focusFor(month, subject){
+  const mi = monthly.indexOf(month);
+  if(mi === 11) return novFocus(subject);
+  if(subject === "Redação") return "Produção textual e repertório";
+  if(subject === "Revisão geral") return "Revisão e reescrita";
+  if(subject === "Matemática — Trigonometria") return trigFocus[mi] || "Trigonometria";
+  if(subject === "Matemática — Geral") return extractFocus(month, RE_MAT, "Resolução de problemas e revisão da base");
+  if(subject === "Português — Gramática e Interpretação") return extractFocus(month, RE_PT_GRAM, "Gramática aplicada e interpretação de texto");
+  if(subject === "Português — Conteúdo") return extractFocus(month, RE_PT_CONT, "Leitura, gêneros textuais e escrita formal");
+  if(subject === "Física") return extractFocus(month, RE_FIS, "Revisão e questões de Física");
+  if(subject === "Biologia") return extractFocus(month, RE_BIO, "Revisão e questões de Biologia");
+  if(subject === "Geografia") return extractFocus(month, RE_GEO, "Revisão e questões de Geografia");
+  if(subject === "Química") return extractFocus(month, RE_QUI, "Revisão e questões de Química");
+  if(subject === "História") return extractFocus(month, RE_HIS, "Contextos históricos do período e relações entre processos");
+  if(extraMonthlyFocus[subject]) return extraMonthlyFocus[subject][mi] || "Revisão dos conceitos com maior dificuldade";
+  return "Leitura e questões de vestibular";
+}
+
+/* ===== GERAÇÃO DO PLANO DIÁRIO ===== */
+function resolveSlotSubject(slot, month){
+  if(slot.pt === "gram") return "Português — Gramática e Interpretação";
+  if(slot.pt === "conteudo") return "Português — Conteúdo";
+  if(slot.math){
+    if(/trigonometria/i.test(month[1])) return "Matemática — Trigonometria";
+    return "Matemática — Geral";
+  }
+  return slot.subj;
+}
+function getDayItems(date){
+  const mi = getMonthIndex(date);
+  if(mi < 0) return [];
+  if(date < parseISO(START_ISO) || date > parseISO(END_ISO)) return [];
+  const dow = date.getDay();
+  const pat = PDF_PATTERN[dow];
+  if(!pat) return [];
+  const month = monthly[mi];
+  return pat.map((slot) => {
+    const subject = resolveSlotSubject(slot, month);
+    let focus = focusFor(month, subject);
+    if(subject === "Matemática — Geral" && mi !== 11 && !/trigonometria/i.test(focus)){
+      focus += " (+ revisão rápida de trigonometria)";
+    }
+    let activity;
+    if(mi === 11){
+      if(slot.mode === "redacao") activity = "Leia repertórios e revise a estrutura da dissertação. Sem pressão de escrever texto completo.";
+      else if(slot.mode === "revisao") activity = "Releia o caderno de erros e faça 5 questões dos temas mais recorrentes.";
+      else activity = "Revisão leve: releia resumos e faça 5 questões. Sem conteúdo novo.";
+    } else {
+      if(slot.mode === "theory") activity = "Estudar a teoria, fazer um resumo curto e acompanhar exemplos resolvidos.";
+      else if(slot.mode === "exercises") activity = "Resolver de 8 a 12 questões, corrigir com atenção e registrar onde o raciocínio travou.";
+      else if(slot.mode === "redacao") activity = "Planejar e escrever uma redação; trabalhar tema, tese e repertório.";
+      else activity = "Revisar o texto: progressão das ideias, coesão, escrita formal e proposta de intervenção (ENEM) ou desenvolvimento argumentativo (FUVEST).";
+    }
+    return {subject, focus, activity, hours: 1};
   });
 }
 
-function renderSubjectMonth(){
-  let sel=$("subjectMonth");if(!sel)return;
-  let i=Number(sel.value||0),m=monthly[i],
-      topics=subjects.map(s=>({name:s.name,focus:focusFor(m,s.name)})),
-      dates=monthDateList(i);
-  let examNote=i===11?'<div class="exam-note"><strong>📅 Mês de provas</strong>Novembro é mês de ENEM e FUVEST. O cronograma abaixo é uma sugestão leve — se um dia coincidir com prova ou descanso necessário, pule sem culpa. O importante é manter a rotina de sono e a confiança.</div>':"";
-  let html=`${examNote}<div class="section-head"><div><h3>${m[0]}</h3><div class="subtle">${dates.length} dias de estudo • 2 horas por dia • domingo livre${i===11?" • ritmo reduzido":""}</div></div></div><h4 style="font:600 16px Georgia,serif;margin:15px 0 10px">Conteúdo previsto por matéria</h4><div class="month-subjects">${topics.map(x=>`<div class="month-subject"><b>${esc(x.name)}</b><p>${esc(x.focus)}</p></div>`).join("")}</div><h4 style="font:600 16px Georgia,serif;margin:20px 0 10px">Seu calendário de tarefas</h4><div class="month-days">${dates.map((d)=>{let items=dailyItems(d,i);return `<div class="date-task"><strong>${d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"})}</strong>${items.map((x)=>`<p><small>${x.subject} • ${x.hours}h</small><br>${esc(x.focus)} — ${esc(x.activity)}</p>`).join("")}</div>`}).join("")}</div>`;
-  $("subjectMonthDetail").innerHTML=html;
+/* ===== HORAS / OFENSIVA ===== */
+function hoursForDate(isoD){
+  let h = 0;
+  const blocks = data.blocks[isoD] || [];
+  h += blocks.filter(Boolean).length * 1;
+  data.extraTasks.forEach(t => {
+    if(t.date === isoD && t.done) h += Number(t.hours) || 0;
+  });
+  data.sessions.forEach(s => {
+    if(s.date === isoD) h += (Number(s.minutes) || 0) / 60;
+  });
+  return h;
+}
+function computeTotalHours(){
+  let total = 0;
+  Object.values(data.blocks).forEach(arr => {
+    if(Array.isArray(arr)) total += arr.filter(Boolean).length;
+  });
+  data.extraTasks.forEach(t => { if(t.done) total += Number(t.hours) || 0; });
+  data.sessions.forEach(s => { total += (Number(s.minutes) || 0) / 60; });
+  return total;
+}
+function countDoneItems(){
+  let c = 0;
+  Object.values(data.blocks).forEach(arr => {
+    if(Array.isArray(arr)) c += arr.filter(Boolean).length;
+  });
+  c += data.extraTasks.filter(t => t.done).length;
+  return c;
+}
+function hasActivity(isoD){
+  const blocks = data.blocks[isoD] || [];
+  if(blocks.some(Boolean)) return true;
+  if(data.extraTasks.some(t => t.date === isoD && t.done)) return true;
+  if(data.sessions.some(s => s.date === isoD)) return true;
+  if(data.essays.some(e => e.date === isoD)) return true;
+  if(data.reviews.some(r => r.done && r.doneDate === isoD)) return true;
+  return false;
+}
+function isFreeDay(isoD){
+  const dt = parseISO(isoD);
+  if(dt.getDay() === 0) return true;
+  if(data.pauses[isoD]) return true;
+  return false;
+}
+function computeStreak(){
+  const start = parseISO(START_ISO);
+  const today = parseISO(todayISO());
+  if(today < start) return 0;
+  let d = new Date(today);
+  if(!hasActivity(iso(d)) && !isFreeDay(iso(d))){
+    d.setDate(d.getDate() - 1);
+  }
+  let streak = 0;
+  while(d >= start){
+    const key = iso(d);
+    if(isFreeDay(key)){ d.setDate(d.getDate() - 1); continue; }
+    if(hasActivity(key)){ streak++; d.setDate(d.getDate() - 1); }
+    else break;
+  }
+  return streak;
+}
+function weekHours(){
+  const today = parseISO(todayISO());
+  const day = today.getDay();
+  const diff = (day + 6) % 7;
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - diff);
+  let total = 0;
+  for(let i = 0; i < 7; i++){
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    total += hoursForDate(iso(d));
+  }
+  return total;
+}
+function blockDone(dateISO, idx){
+  return !!(data.blocks[dateISO] && data.blocks[dateISO][idx]);
+}
+function toggleBlock(dateISO, idx){
+  if(!data.blocks[dateISO]) data.blocks[dateISO] = [false, false];
+  data.blocks[dateISO][idx] = !data.blocks[dateISO][idx];
+  save(); renderAll();
+}
+function toggleExtraTask(id){
+  const t = data.extraTasks.find(x => x.id === id);
+  if(!t) return;
+  t.done = !t.done;
+  save(); renderAll();
+}
+function togglePauseToday(){
+  const today = todayISO();
+  if(parseISO(today) < parseISO(START_ISO)){
+    alert("A jornada começa em 21/12/2026.");
+    return;
+  }
+  data.pauses[today] = !data.pauses[today];
+  save(); renderAll();
+}
+function addTrigoExtra(){
+  const today = todayISO();
+  if(parseISO(today) < parseISO(START_ISO)){
+    alert("A jornada começa em 21/12/2026. O reforço de trigonometria entra no plano a partir dessa data.");
+    return;
+  }
+  data.extraTasks.push({
+    id: uid(),
+    title: "Reforço — Trigonometria (30 min)",
+    subject: "Matemática — Trigonometria",
+    date: today,
+    hours: 0.5,
+    done: false
+  });
+  save(); renderAll();
 }
 
-function init(){
-  let now=new Date();
-  $("today").textContent=now.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
-  monthly.forEach((m,i)=>{$("monthFilter").add(new Option(m[0],String(i)));$("subjectMonth").add(new Option(m[0],String(i)))});
-  subjects.forEach(s=>$("subjectFilter").add(new Option(s.name,s.name)));
+/* ===== BANNER / HOME ===== */
+function renderBanner(){
+  const today = parseISO(todayISO());
+  const start = parseISO(START_ISO);
+  const end = parseISO(END_ISO);
+  const el = $("journeyBanner");
+  if(!el) return;
+  if(today < start){
+    const days = Math.round((start - today) / 86400000);
+    el.className = "banner count";
+    el.innerHTML = `<div><h3>Faltam <span class="count-num">${days}</span> dia${days === 1 ? "" : "s"} para o Dia 1</h3><p>Sua jornada começa em <strong>21/12/2026</strong>. Use esse tempo para organizar materiais e temas.</p></div>`;
+  } else if(today <= end){
+    const dayNum = Math.round((today - start) / 86400000) + 1;
+    const remaining = Math.round((end - today) / 86400000);
+    const mi = getMonthIndex(today);
+    const examNote = mi === 11 ? `<p>📅 Mês de provas — ritmo leve, sono em dia e confiança no que construiu.</p>` : "";
+    el.className = "banner count";
+    el.innerHTML = `<div><h3>Dia <span class="count-num">${dayNum}</span> da sua jornada</h3><p>Início: 21/12/2026 • Faltam ${remaining} dias para o fim do plano (30/11/2027).</p>${examNote}</div>`;
+  } else {
+    el.className = "banner exam";
+    el.innerHTML = `<div><h3>Jornada concluída 🌿</h3><p>Você chegou até o fim do plano em 30/11/2027. Parabéns pela constância!</p></div>`;
+  }
+}
+function renderTodayPlan(){
+  const today = todayISO();
+  const dt = parseISO(today);
+  const start = parseISO(START_ISO);
+  const end = parseISO(END_ISO);
+  const titleEl = $("todayPlanTitle");
+  const subEl = $("todayPlanSub");
+  const cont = $("todayTasks");
+  if(dt < start){
+    const days = Math.round((start - dt) / 86400000);
+    titleEl.textContent = "Modo preparação";
+    subEl.textContent = `A jornada começa em 21/12/2026 — faltam ${days} dias.`;
+    cont.innerHTML = `<div class="empty">Antes do Dia 1, organize materiais, escolha temas de redação e deixe o ambiente pronto. As tarefas diárias começam em 21/12. 🌿</div>`;
+    $("taskProgress").style.width = "0%";
+    $("taskProgressText").textContent = "0%";
+    return;
+  }
+  if(dt > end){
+    titleEl.textContent = "Jornada concluída";
+    subEl.textContent = "O plano terminou em 30/11/2027.";
+    cont.innerHTML = `<div class="empty">Parabéns por chegar até aqui! 🌿</div>`;
+    $("taskProgress").style.width = "0%";
+    $("taskProgressText").textContent = "0%";
+    return;
+  }
+  const dow = dt.getDay();
+  const paused = !!data.pauses[today];
+  const generated = dow === 0 ? [] : getDayItems(dt).map((it, idx) => ({
+    type: "block", idx,
+    subject: it.subject, focus: it.focus, activity: it.activity, hours: it.hours,
+    done: blockDone(today, idx)
+  }));
+  const extras = data.extraTasks.filter(t => t.date === today).map(t => ({
+    type: "extra", id: t.id,
+    subject: t.subject, title: t.title, hours: Number(t.hours) || 0,
+    done: !!t.done
+  }));
+  const all = [...generated, ...extras];
+  titleEl.textContent = dow === 0 ? "Domingo de descanso" : "Plano de hoje";
+  subEl.textContent = (dow === 0 ? "Domingo é livre — a ofensiva não quebra." : "Baseado no cronograma do PDF • " + weekdayShort(dt)) + (paused ? " • Pausa marcada" : "");
+  let html = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+    <button class="btn ghost small" onclick="togglePauseToday()">${paused ? "Remover pausa de hoje" : "Pausa hoje (não quebrar ofensiva)"}</button>
+    <button class="btn ghost small" onclick="addTrigoExtra()">+ Reforço trigonometria (30 min)</button>
+  </div>`;
+  if(!all.length){
+    html += dow === 0 ? `<div class="empty">Aproveite para descansar. 🌿</div>` : `<div class="empty">Nenhum bloco para hoje.</div>`;
+  } else {
+    html += generated.map(it => `<div class="block-task ${it.done ? "done" : ""}">
+      <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleBlock('${today}',${it.idx})">
+      <div style="flex:1">
+        <small class="subtle">Bloco ${it.idx + 1} • ${it.hours}h</small>
+        <strong>${esc(it.subject)} — ${esc(it.focus)}</strong>
+        <p>${esc(it.activity)}</p>
+      </div>
+      <span class="tag">${it.done ? "Feito" : "Pendente"}</span>
+    </div>`).join("");
+    html += extras.map(t => `<div class="block-task ${t.done ? "done" : ""}">
+      <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleExtraTask('${t.id}')">
+      <div style="flex:1">
+        <small class="subtle">Tarefa extra • ${t.hours}h</small>
+        <strong>${esc(t.subject)} — ${esc(t.title)}</strong>
+      </div>
+      <span class="tag high">Extra</span>
+    </div>`).join("");
+  }
+  cont.innerHTML = html;
+  const doneCount = all.filter(x => x.done).length;
+  const pct = all.length ? Math.round(doneCount / all.length * 100) : 0;
+  $("taskProgress").style.width = pct + "%";
+  $("taskProgressText").textContent = pct + "%";
+}
+function renderWeekBars(){
+  const today = parseISO(todayISO());
+  const arr = [];
+  for(let i = 6; i >= 0; i--){
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    arr.push({d, h: hoursForDate(iso(d))});
+  }
+  const max = Math.max(1, ...arr.map(x => x.h));
+  $("weekBars").innerHTML = arr.map(x => {
+    const pct = x.h ? Math.max(8, Math.round(x.h / max * 100)) : 4;
+    const dow = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][x.d.getDay()];
+    return `<div class="bar-col" title="${formatHours(x.h)}"><div class="bar" style="height:${pct}%"></div><small>${dow}</small></div>`;
+  }).join("");
+}
+function renderHome(){
+  renderBanner();
+  $("hoursStat").textContent = formatHours(computeTotalHours());
+  $("streakStat").textContent = computeStreak() + " 🔥";
+  $("doneStat").textContent = countDoneItems();
+  $("essayStat").textContent = data.essays.length;
+  $("errorStat").textContent = data.errors.length;
+  renderTodayPlan();
+  const wh = weekHours();
+  $("weeklyHoursLabel").textContent = `${formatHours(wh)} / 12h`;
+  $("weeklyProgress").style.width = Math.min(100, wh / 12 * 100) + "%";
+  $("weeklyText").textContent = `Semana atual (segunda a domingo): ${formatHours(wh)} de 12h.`;
+  renderWeekBars();
+}
+
+/* ===== CRONOGRAMA PDF / MATÉRIAS ===== */
+function buildMonthContent(i){
+  const m = monthly[i];
+  const dates = monthDateList(i);
+  const topics = subjects.map(s => ({name: s.name, focus: focusFor(m, s.name)}));
+  const examNote = i === 11 ? `<div class="banner exam" style="margin-bottom:14px"><div><h3>📅 Mês de provas</h3><p>Novembro é mês de ENEM e FUVEST. O calendário abaixo é uma sugestão leve — se coincidir com prova ou descanso necessário, pule sem culpa.</p></div></div>` : "";
+  const rows = dates.map(isoD => {
+    const dt = parseISO(isoD);
+    const items = getDayItems(dt);
+    const blocks = items.map(it => `<strong>${esc(it.subject)} — ${esc(it.focus)}</strong><br><span class="subtle">${esc(it.activity)}</span>`);
+    return `<tr><td>${formatBRFull(isoD)}</td><td>${blocks[0] || "—"}</td><td>${blocks[1] || "—"}</td></tr>`;
+  }).join("");
+  return `${examNote}
+    <div class="section-head"><div><h3>${m[0]}</h3><div class="subtle">Foco do mês: ${esc(m[1])}</div><div class="subtle">${dates.length} dias de estudo • 2h por dia • domingos livres${i === 11 ? " • ritmo reduzido" : ""}</div></div></div>
+    <h4 style="font:600 15px Georgia,serif;margin:12px 0 8px">Conteúdo previsto por matéria</h4>
+    <div class="month-subjects">${topics.map(t => `<div class="month-subject"><b>${esc(t.name)}</b><p>${esc(t.focus)}</p></div>`).join("")}</div>
+    <h4 style="font:600 15px Georgia,serif;margin:14px 0 8px">Calendário diário • dois blocos de 1 hora</h4>
+    <div class="pdf-table-wrap"><table class="table"><thead><tr><th>DATA</th><th>BLOCO 1 • 1H</th><th>BLOCO 2 • 1H</th></tr></thead><tbody>${rows || '<tr><td colspan="3">Sem dias de estudo.</td></tr>'}</tbody></table></div>`;
+}
+function renderPdfMonth(){
+  const sel = $("pdfMonth");
+  if(!sel) return;
+  const i = Number(sel.value || 0);
+  $("pdfScheduleCard").innerHTML = buildMonthContent(i);
+}
+function renderSubjectMonth(){
+  const sel = $("subjectMonth");
+  if(!sel) return;
+  const i = Number(sel.value || 0);
+  $("subjectMonthDetail").innerHTML = buildMonthContent(i);
+}
+function renderSubjects(){
+  $("subjectGrid").innerHTML = subjects.map(s => {
+    const val = data.levels[s.name] || "Em andamento";
+    return `<div class="card subject">
+      <div class="subject-top"><span class="subject-icon">${s.icon}</span><span class="level ${s.high ? "high" : ""}">${s.level}</span></div>
+      <h4>${esc(s.name)}</h4>
+      <p>${esc(s.desc)}</p>
+      <label class="subtle">Seu domínio</label>
+      <select class="field" style="margin-top:6px" onchange="setLevel('${s.name}',this.value)">
+        <option ${val === "Em andamento" ? "selected" : ""}>Em andamento</option>
+        <option ${val === "Preciso reforçar" ? "selected" : ""}>Preciso reforçar</option>
+        <option ${val === "Estou segura" ? "selected" : ""}>Estou segura</option>
+      </select>
+    </div>`;
+  }).join("");
+}
+function setLevel(n, v){
+  data.levels[n] = v;
+  save();
+}
+
+/* ===== MODAIS ===== */
+function openModal(title, body, handler){
+  $("modalTitle").textContent = title;
+  $("modalBody").innerHTML = body;
+  $("modalSave").onclick = handler;
+  $("modalBack").classList.add("open");
+}
+function closeModal(){
+  $("modalBack").classList.remove("open");
+}
+function subjectOptions(){
+  const names = subjects.map(s => s.name).concat(["Redação", "Revisão geral"]);
+  return names.map(n => `<option>${esc(n)}</option>`).join("");
+}
+
+/* ===== TAREFA EXTRA ===== */
+function openTaskModal(){
+  openModal("Adicionar tarefa extra", `<div class="form-grid">
+    <label class="full">O que você vai estudar?<input class="field" id="fTitle" placeholder="Ex.: Trigonometria — questões de aplicação"></label>
+    <label>Matéria<select class="field" id="fSubject">${subjectOptions()}</select></label>
+    <label>Data<input class="field" id="fDate" type="date" value="${todayISO()}"></label>
+    <label>Duração (horas)<input class="field" id="fHours" type="number" min=".25" max="6" step=".25" value="1"></label>
+  </div>`, () => {
+    const title = $("fTitle").value.trim();
+    if(!title) return alert("Digite o nome da tarefa.");
+    const date = $("fDate").value || todayISO();
+    if(date < START_ISO) return alert("A jornada começa em 21/12/2026. Escolha uma data a partir de 21/12.");
+    data.extraTasks.push({
+      id: uid(), title,
+      subject: $("fSubject").value,
+      date,
+      hours: Number($("fHours").value) || 1,
+      done: false
+    });
+    save(); closeModal(); renderAll();
+  });
+}
+
+/* ===== CADERNO DE ERROS ===== */
+function openErrorModal(){
+  openModal("Registrar uma questão difícil", `<div class="form-grid">
+    <label>Matéria<select class="field" id="eSubject">${subjectOptions()}</select></label>
+    <label>Data<input class="field" id="eDate" type="date" value="${todayISO()}"></label>
+    <label class="full">Assunto da questão<input class="field" id="eTopic" placeholder="Ex.: Razões trigonométricas"></label>
+    <label class="full">Onde você travou?<textarea class="field" id="eReason" placeholder="Não consegui identificar o primeiro passo..."></textarea></label>
+    <label class="full">O que aprendeu com a correção?<textarea class="field" id="eLesson" placeholder="Depois de desenhar o triângulo, percebi..."></textarea></label>
+  </div>`, () => {
+    const topic = $("eTopic").value.trim();
+    const reason = $("eReason").value.trim();
+    if(!topic || !reason) return alert("Preencha o assunto e onde você travou.");
+    data.errors.push({
+      id: uid(),
+      subject: $("eSubject").value,
+      topic, reason,
+      lesson: $("eLesson").value,
+      date: $("eDate").value || todayISO(),
+      status: "Pendente"
+    });
+    save(); closeModal(); renderAll();
+  });
+}
+function setErrorStatus(id, st){
+  const e = data.errors.find(x => x.id === id);
+  if(!e) return;
+  e.status = st;
+  save(); renderErrors();
+}
+function scheduleErrorReview(id){
+  const e = data.errors.find(x => x.id === id);
+  if(!e) return;
+  const d = addDays(todayISO(), 7);
+  data.reviews.push({
+    id: uid(),
+    topic: e.topic,
+    subject: e.subject,
+    kind: "Dia 7 — praticar",
+    date: d,
+    done: false,
+    doneDate: null
+  });
+  save(); renderReviews();
+  alert(`Revisão agendada para ${formatBR(d)}.`);
+}
+function renderErrors(){
+  const fs = $("errFilterSubject").value;
+  const st = $("errFilterStatus").value;
+  let list = data.errors.slice().reverse();
+  if(fs !== "all") list = list.filter(e => e.subject === fs);
+  if(st !== "all") list = list.filter(e => e.status === st);
+  $("errorList").innerHTML = list.length ? list.map(e => `<div class="list-item">
+    <div>
+      <strong>${esc(e.subject)} — ${esc(e.topic)}</strong>
+      <p><b>Onde travei:</b> ${esc(e.reason)}<br><b>O que aprendi:</b> ${esc(e.lesson || "Ainda vou revisar")}</p>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn small secondary" onclick="setErrorStatus('${e.id}','Revisado')">Marcar revisado</button>
+        <button class="btn small" onclick="setErrorStatus('${e.id}','Resolvido')">Resolvido</button>
+        <button class="btn small ghost" onclick="scheduleErrorReview('${e.id}')">↻ Revisão em 7 dias</button>
+      </div>
+    </div>
+    <span class="pill">${esc(e.status)} • ${formatBR(e.date)}</span>
+  </div>`).join("") : '<div class="empty">Nenhum erro registrado com esse filtro.</div>';
+}
+
+/* ===== REDAÇÃO ===== */
+function openEssayModal(){
+  openModal("Avaliar redação", `<div class="form-grid">
+    <label class="full">Modelo de correção<select class="field" id="wModel">
+      <option value="ENEM">ENEM — cinco competências (0 a 1.000)</option>
+      <option value="FUVEST">FUVEST — três critérios de estudo (0 a 30)</option>
+    </select></label>
+    <div class="full subtle" id="modelHelp">Cada competência recebe 0, 40, 80, 120, 160 ou 200 pontos.</div>
+    <label class="full">Tema da redação<input class="field" id="wTheme" placeholder="Digite o tema"></label>
+    <label>Data<input class="field" id="wDate" type="date" value="${todayISO()}"></label>
+    <div class="full" id="scoreFields"></div>
+    <label class="full">Nota total calculada<input class="field" id="wTotal" readonly value="Selecione as notas para calcular"></label>
+    <label class="full">Observações e comentários<textarea class="field" id="wNotes" placeholder="Pontos fortes, o que melhorar e exemplos..."></textarea></label>
+  </div>`, () => {
+    const theme = $("wTheme").value.trim();
+    const model = $("wModel").value;
+    const vals = Array.from(document.querySelectorAll(".essay-score")).map(el => el.value);
+    if(!theme) return alert("Digite o tema.");
+    if(vals.some(v => v === "")) return alert("Preencha todos os critérios para calcular a nota.");
+    const score = vals.reduce((a,v) => a + Number(v), 0);
+    data.essays.push({
+      id: uid(), theme,
+      date: $("wDate").value || todayISO(),
+      model, score,
+      competencies: vals.map(Number),
+      notes: $("wNotes").value
+    });
+    save(); closeModal(); renderAll();
+  });
+  function buildFields(){
+    const model = $("wModel").value;
+    const isFuvest = model === "FUVEST";
+    const labels = isFuvest
+      ? ["Desenvolvimento do tema e organização do texto","Coerência e articulação dos argumentos","Domínio da escrita formal"]
+      : ["Competência 1 — Escrita formal","Competência 2 — Tema e repertório","Competência 3 — Argumentação","Competência 4 — Coesão","Competência 5 — Proposta de intervenção"];
+    const values = isFuvest ? Array.from({length: 11}, (_,i) => i) : [0,40,80,120,160,200];
+    $("modelHelp").textContent = isFuvest
+      ? "Avalie cada critério de 0 a 10. A soma vai até 30; esta é uma escala didática própria do site, não a nota oficial da FUVEST."
+      : "Dê de 0 a 200 para cada competência, em intervalos de 40 pontos. A soma vai até 1.000.";
+    $("scoreFields").innerHTML = `<div class="form-grid">${labels.map(label => `<label>${label}<select class="field essay-score"><option value="">Selecione</option>${values.map(v => `<option value="${v}">${v}</option>`).join("")}</select></label>`).join("")}</div>`;
+    document.querySelectorAll(".essay-score").forEach(el => el.addEventListener("change", updateTotal));
+    updateTotal();
+  }
+  function updateTotal(){
+    const vals = Array.from(document.querySelectorAll(".essay-score")).map(el => el.value);
+    const model = $("wModel").value;
+    const max = model === "FUVEST" ? 30 : 1000;
+    $("wTotal").value = vals.some(v => v === "") ? "Preencha todos os critérios" : vals.reduce((a,v) => a + Number(v), 0) + " / " + max;
+  }
+  $("wModel").addEventListener("change", buildFields);
+  buildFields();
+}
+function renderEssays(){
+  const a = data.essays;
+  $("essayCount").textContent = a.length;
+  const enem = a.filter(x => (x.model || "ENEM") === "ENEM").map(x => Number(x.score)).filter(Number.isFinite);
+  const fuvest = a.filter(x => x.model === "FUVEST").map(x => Number(x.score)).filter(Number.isFinite);
+  $("essayAverage").textContent = `E ${enem.length ? (enem.reduce((x,y) => x+y, 0) / enem.length).toFixed(0) : "—"} · F ${fuvest.length ? (fuvest.reduce((x,y) => x+y, 0) / fuvest.length).toFixed(1) : "—"}`;
+  $("essayList").innerHTML = a.length ? a.slice().reverse().map(e => {
+    const model = e.model || "ENEM";
+    const c = e.competencies || [];
+    const names = model === "FUVEST" ? ["Tema e organização","Coerência e argumentação","Escrita formal"] : ["C1","C2","C3","C4","C5"];
+    const max = model === "FUVEST" ? 10 : 200;
+    const detail = c.length ? `<p>${c.map((v,i) => `${names[i]}: ${v}/${max}`).join(" • ")}</p>` : "";
+    return `<div class="list-item"><div><strong>${esc(e.theme)}</strong><p>${esc(model)} • ${formatBR(e.date)} • ${esc(e.notes || "Sem observações")}</p>${detail}</div><span class="pill">${e.score !== "" && e.score != null ? esc(e.score) + (model === "FUVEST" ? "/30" : "/1000") : "Sem nota"}</span></div>`;
+  }).join("") : '<div class="empty">Registre sua primeira redação para acompanhar sua evolução.</div>';
+}
+
+/* ===== REVISÕES ===== */
+function openReviewModal(){
+  openModal("Agendar revisão", `<div class="form-grid">
+    <label class="full">Conteúdo para revisar<input class="field" id="rTopic" placeholder="Ex.: Leis de Newton"></label>
+    <label>Matéria<select class="field" id="rSubject">${subjectOptions()}</select></label>
+    <label>Tipo<select class="field" id="rKind">
+      <option>Dia 1 — lembrar</option>
+      <option>Dia 7 — praticar</option>
+      <option>Dia 30 — consolidar</option>
+    </select></label>
+    <label class="full">Data da revisão<input class="field" id="rDate" type="date" value="${todayISO()}"></label>
+  </div>`, () => {
+    const topic = $("rTopic").value.trim();
+    if(!topic) return alert("Digite o conteúdo.");
+    data.reviews.push({
+      id: uid(), topic,
+      subject: $("rSubject").value,
+      kind: $("rKind").value,
+      date: $("rDate").value || todayISO(),
+      done: false, doneDate: null
+    });
+    save(); closeModal(); renderAll();
+  });
+}
+function toggleReview(id){
+  const r = data.reviews.find(x => x.id === id);
+  if(!r) return;
+  if(r.done){ r.done = false; r.doneDate = null; }
+  else { r.done = true; r.doneDate = todayISO(); }
+  save(); renderAll();
+}
+function renderReviews(){
+  const today = todayISO();
+  const due = data.reviews.filter(r => !r.done && r.date <= today).sort((a,b) => a.date.localeCompare(b.date));
+  $("reviewTodayBox").innerHTML = due.length
+    ? `<div class="section-head"><h3>Para hoje / atrasadas</h3><span class="pill">${due.length}</span></div><div class="item-list">${due.map(r => `<div class="list-item"><div><strong>${esc(r.topic)}</strong><p>${esc(r.subject)} • ${esc(r.kind)} • ${formatBR(r.date)}</p></div><button class="btn small" onclick="toggleReview('${r.id}')">✓ Concluir</button></div>`).join("")}</div>`
+    : `<div class="empty">Nenhuma revisão pendente para hoje. 🌿</div>`;
+  const list = data.reviews.slice().sort((a,b) => a.date.localeCompare(b.date));
+  $("reviewList").innerHTML = list.length
+    ? list.map(r => `<div class="list-item"><div><strong>${esc(r.topic)}</strong><p>${esc(r.subject)} • ${esc(r.kind)} • ${formatBR(r.date)}${r.done && r.doneDate ? " • concluída em " + formatBR(r.doneDate) : ""}</p></div><button class="btn small ${r.done ? "ghost" : "secondary"}" onclick="toggleReview('${r.id}')">${r.done ? "↺ Reabrir" : "✓ Concluir"}</button></div>`).join("")
+    : '<div class="empty">Nenhuma revisão agendada. Use o ciclo 1, 7 e 30 dias.</div>';
+}
+
+/* ===== CRONÔMETRO ===== */
+let timerElapsed = Number(localStorage.getItem("jv2TimerElapsed") || 0);
+let timerStarted = Number(localStorage.getItem("jv2TimerStarted") || 0);
+let timerTarget = Number(localStorage.getItem("jv2TimerTarget") || 0);
+let timerInterval = null;
+
+function saveTimerState(){
+  localStorage.setItem("jv2TimerElapsed", String(timerElapsed));
+  localStorage.setItem("jv2TimerTarget", String(timerTarget));
+  if(timerStarted) localStorage.setItem("jv2TimerStarted", String(timerStarted));
+  else localStorage.removeItem("jv2TimerStarted");
+}
+function currentElapsed(){
+  return timerElapsed + (timerStarted ? Math.max(0, (Date.now() - timerStarted) / 1000) : 0);
+}
+function fmtTimer(sec){
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return [h,m,s].map(v => pad2(v)).join(":");
+}
+function drawTimer(){
+  const el = $("timerDisplay");
+  if(!el) return;
+  const elapsed = currentElapsed();
+  let displaySec, status;
+  if(timerTarget > 0){
+    const rem = Math.max(0, timerTarget * 60 - elapsed);
+    displaySec = rem;
+    if(elapsed >= timerTarget * 60){
+      status = "Tempo concluído! Faça a pausa e lance a sessão.";
+    } else if(timerStarted){
+      status = `Foco em andamento — restam ${fmtTimer(rem)}.`;
+    } else {
+      status = `Pronto para ${timerTarget} min de foco.`;
+    }
+  } else {
+    displaySec = elapsed;
+    status = timerStarted ? "Sessão em andamento. Foque no próximo passo." : (elapsed > 0 ? "Sessão pausada." : "Pronto para começar.");
+  }
+  el.textContent = fmtTimer(displaySec);
+  const st = $("timerStatus");
+  if(st) st.textContent = status;
+}
+function startTimer(){
+  if(timerStarted) return;
+  timerStarted = Date.now();
+  saveTimerState();
+  if(!timerInterval) timerInterval = setInterval(drawTimer, 1000);
+  drawTimer();
+}
+function pauseTimer(){
+  if(timerStarted){
+    timerElapsed = currentElapsed();
+    timerStarted = 0;
+    saveTimerState();
+    const mins = Math.max(1, Math.round(timerElapsed / 60));
+    if($("timerMinutes") && timerElapsed > 0) $("timerMinutes").value = mins;
+  }
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  drawTimer();
+}
+function resetTimer(){
+  if(timerStarted){
+    timerElapsed = currentElapsed();
+    timerStarted = 0;
+  }
+  timerElapsed = 0;
+  timerStarted = 0;
+  saveTimerState();
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  if($("timerMinutes")) $("timerMinutes").value = timerTarget > 0 ? timerTarget : 50;
+  drawTimer();
+}
+function setTimerPreset(min){
+  if(timerStarted){
+    timerElapsed = currentElapsed();
+    timerStarted = 0;
+  }
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  timerElapsed = 0;
+  timerTarget = Number(min) || 0;
+  saveTimerState();
+  if($("timerMinutes")) $("timerMinutes").value = timerTarget > 0 ? timerTarget : 50;
+  drawTimer();
+}
+function logTimerSession(){
+  const subj = $("timerSubject").value;
+  const mins = Math.max(1, Math.round(Number($("timerMinutes").value) || 0));
+  if(!subj) return alert("Escolha a matéria.");
+  if(!mins) return alert("Informe os minutos.");
+  data.sessions.push({
+    id: uid(), date: todayISO(), subject: subj, minutes: mins, at: Date.now()
+  });
+  save();
+  renderAll();
+  resetTimer();
+  const st = $("timerStatus");
+  if(st) st.textContent = `Sessão de ${mins} min salva em ${subj}.`;
+}
+function renderTodaySessions(){
+  const today = todayISO();
+  const list = data.sessions.filter(s => s.date === today);
+  const total = list.reduce((a,s) => a + (Number(s.minutes) || 0), 0);
+  $("todayTimerTotal").textContent = total + " min";
+  $("todaySessionsList").innerHTML = list.length
+    ? list.map(s => `<div class="list-item"><div><strong>${esc(s.subject)}</strong><p>${s.minutes} min • ${new Date(s.at).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})}</p></div><span class="pill">${s.minutes} min</span></div>`).join("")
+    : '<div class="empty">Nenhuma sessão lançada hoje.</div>';
+}
+function fillTimerSubjects(){
+  const sel = $("timerSubject");
+  if(sel) sel.innerHTML = subjectOptions();
+}
+
+/* ===== MANUAL / BACKUP ===== */
+function fillRankList(){
+  const el = $("rankList");
+  if(!el) return;
+  el.innerHTML = subjects.map(s => `<li><strong>${esc(s.name)}</strong> — ${esc(s.level)}</li>`).join("");
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `jornada-vestibular-backup-${todayISO()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+function importBackup(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      data = normalizeData(obj);
+      save(); renderAll(); applyTheme();
+      alert("Backup importado com sucesso!");
+    } catch(e){
+      alert("Arquivo inválido.");
+    }
+    input.value = "";
+  };
+  reader.readAsText(file);
+}
+function resetAllData(){
+  if(!confirm("Tem certeza que deseja zerar todos os dados? Isso apaga tarefas, erros, redações e revisões.")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem("jv2TimerElapsed");
+  localStorage.removeItem("jv2TimerStarted");
+  localStorage.removeItem("jv2TimerTarget");
+  location.reload();
+}
+function exportMonthJson(){
+  const i = Number($("pdfMonth").value || 0);
+  const days = monthDateList(i).map(d => ({
+    date: d,
+    blocks: getDayItems(parseISO(d)).map(x => ({subject: x.subject, focus: x.focus, activity: x.activity, hours: x.hours}))
+  }));
+  const blob = new Blob([JSON.stringify({month: monthly[i][0], focus: monthly[i][1], days}, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `cronograma-${i + 1}-${monthly[i][0].replace("/", "-")}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ===== RENDER GERAL ===== */
+function renderAll(){
+  renderHome();
+  renderPdfMonth();
   renderSubjectMonth();
+  renderSubjects();
+  renderErrors();
+  renderEssays();
+  renderReviews();
+  renderTodaySessions();
+}
+
+/* ===== INIT ===== */
+function init(){
+  fillTimerSubjects();
+  monthly.forEach((m, i) => {
+    $("pdfMonth").add(new Option(m[0], String(i)));
+    $("subjectMonth").add(new Option(m[0], String(i)));
+  });
+  const ef = $("errFilterSubject");
+  if(ef){
+    subjects.forEach(s => ef.add(new Option(s.name, s.name)));
+    ef.add(new Option("Redação", "Redação"));
+    ef.add(new Option("Revisão geral", "Revisão geral"));
+  }
+  fillRankList();
+  applyTheme();
+  const todayEl = $("today");
+  if(todayEl) todayEl.textContent = new Date().toLocaleDateString("pt-BR", {day: "numeric", month: "long", year: "numeric"});
+
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.addEventListener("click", () => setPage(b.dataset.page));
+  });
+  $("modalBack").addEventListener("click", e => {
+    if(e.target === $("modalBack")) closeModal();
+  });
+
   renderAll();
   drawTimer();
-  if(timerStarted&&!timerInterval)timerInterval=setInterval(drawTimer,1000);
+  if(timerStarted && !timerInterval) timerInterval = setInterval(drawTimer, 1000);
 }
 
 init();
